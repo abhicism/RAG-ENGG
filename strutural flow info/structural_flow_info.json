@@ -63,14 +63,23 @@
     },
     {
       "stage": 7,
-      "name": "Prompting & LLM Generation",
-      "folders": ["prompting", "llm_integration"],
+      "name": "Retrieval",
+      "folder": "chapter_11_retrieval",
+      "entry_point": "chapter_11_retrieval/retrieval.py",
+      "libraries": ["chromadb", "sentence-transformers"],
+      "description": "Embeds the user question with all-MiniLM-L6-v2 and retrieves the top 3 matching chunks from ChromaDB."
+    },
+    {
+      "stage": 8,
+      "name": "Prompting & Ollama Generation",
+      "folders": ["prompting", "llm_integration", "chapter_12_generation"],
       "entry_points": [
         "prompting/prompt.py",
-        "llm_integration/main.py"
+        "llm_integration/main.py",
+        "chapter_12_generation/generation.py"
       ],
-      "libraries": ["stdlib", "python-dotenv", "openai"],
-      "description": "Formats structured prompt templates and invokes the OpenAI Responses API."
+      "libraries": ["stdlib", "python-dotenv", "ollama", "chromadb", "sentence-transformers"],
+      "description": "Formats structured prompt templates, queries ChromaDB for context, and invokes local Ollama (llama3.2) via ollama.chat."
     }
   ],
   "folders": [
@@ -86,12 +95,12 @@
         {
           "path": "README.md",
           "type": "documentation",
-          "functionality": "Provides project layout overview, Python 3.10+ virtual environment setup, pip install instructions, and example execution commands."
+          "functionality": "Provides project layout overview, Python 3.10+ virtual environment setup, pip install instructions, Ollama setup, and example execution commands."
         },
         {
           "path": "requirements.txt",
           "type": "dependencies",
-          "functionality": "Lists required Python packages: chromadb, langchain-text-splitters, openai, pypdf, python-dotenv, scikit-learn, sentence-transformers, tiktoken."
+          "functionality": "Lists required Python packages: chromadb, langchain-text-splitters, ollama, pypdf, python-dotenv, scikit-learn, sentence-transformers, tiktoken."
         }
       ]
     },
@@ -200,17 +209,17 @@
     },
     {
       "name": "llm_integration",
-      "role": "OpenAI Responses API integration",
+      "role": "Local Ollama LLM integration",
       "files": [
         {
           "path": "llm_integration/.env",
           "type": "environment",
-          "functionality": "Stores OPENAI_API_KEY for local execution."
+          "functionality": "Stores optional local environment variables such as OLLAMA_MODEL."
         },
         {
           "path": "llm_integration/main.py",
           "type": "python_script",
-          "functionality": "Loads llm_integration/.env, validates OPENAI_API_KEY, calls OpenAI().responses.create(model='gpt-5.4', input='Explain Python in simple language.'), and prints response.output_text."
+          "functionality": "Loads llm_integration/.env, reads OLLAMA_MODEL (default 'llama3.2'), calls ollama.chat with 'Explain Python in simple language.', and prints response['message']['content']."
         }
       ]
     },
@@ -227,6 +236,28 @@
           "path": "chapter_10_ingestion/documents/fastapi_tutorial.pdf",
           "type": "data_pdf",
           "functionality": "Sample PDF document ingested by ingestion.py."
+        }
+      ]
+    },
+    {
+      "name": "chapter_11_retrieval",
+      "role": "Semantic retrieval from ChromaDB",
+      "files": [
+        {
+          "path": "chapter_11_retrieval/retrieval.py",
+          "type": "python_script",
+          "functionality": "Connects to chapter_10_ingestion/vector_store, embeds the question with all-MiniLM-L6-v2, queries the top 3 matching chunks, and prints documents, metadata, and distances."
+        }
+      ]
+    },
+    {
+      "name": "chapter_12_generation",
+      "role": "End-to-end RAG answer generation with Ollama",
+      "files": [
+        {
+          "path": "chapter_12_generation/generation.py",
+          "type": "python_script",
+          "functionality": "Retrieves top 3 chunks from chapter_10_ingestion/vector_store, constructs a context-grounded prompt, calls ollama.chat(model='llama3.2', ...), and prints the RAG answer."
         }
       ]
     }

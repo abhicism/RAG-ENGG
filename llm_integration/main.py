@@ -1,25 +1,32 @@
+"""Send a simple prompt to a local Ollama model and print the reply."""
 
 import os
 from pathlib import Path
 
+import ollama
 from dotenv import load_dotenv
-from openai import OpenAI
-
-def main() -> None:
-    load_dotenv(Path(__file__).resolve().parent / ".env")
-    api_key = os.getenv("OPENAI_API_KEY")
-    if not api_key:
-        raise RuntimeError(
-            "OPENAI_API_KEY is missing. Set it in the environment or in llm_integration/.env."
-        )
-
-    client = OpenAI(api_key=api_key)
-    response = client.responses.create(
-        model="gpt-5.4",
-        input="Explain Python in simple language.",
-    )
-    print(response.output_text)
 
 
-if __name__ == "__main__":
-    main()
+# 1. Load optional settings from the .env file in this folder
+env_path = Path(__file__).resolve().parent / ".env"
+load_dotenv(env_path)
+
+# 2. Choose the Ollama model (defaults to "llama3.2" if OLLAMA_MODEL is not set)
+model_name = os.getenv("OLLAMA_MODEL", "llama3.2")
+
+# 3. Define the user prompt to send to the local LLM
+prompt = "Explain Python in simple language."
+
+# 4. Call the local Ollama server using the chat endpoint
+response = ollama.chat(
+    model=model_name,
+    messages=[
+        {
+            "role": "user",       # Message sender role
+            "content": prompt,    # Text sent to the model
+        }
+    ],
+)
+
+# 5. Extract and print the assistant's reply text
+print(response["message"]["content"])

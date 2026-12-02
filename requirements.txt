@@ -1,6 +1,6 @@
 chromadb
 langchain-text-splitters
-openai
+ollama
 pypdf
 python-dotenv
 scikit-learn
