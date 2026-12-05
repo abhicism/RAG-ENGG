@@ -88,6 +88,11 @@
       "role": "Root configuration, documentation, and dependency specification",
       "files": [
         {
+          "path": "AGENTS.md",
+          "type": "rules",
+          "functionality": "Workspace rule enforcing automatic updates to strutural flow info/ files whenever folders or files are created or changed."
+        },
+        {
           "path": ".gitignore",
           "type": "config",
           "functionality": "Ignores Python caches, virtual environments, .env files, generated vector_store directories, and OS metadata files."
@@ -258,6 +263,27 @@
           "path": "chapter_12_generation/generation.py",
           "type": "python_script",
           "functionality": "Retrieves top 3 chunks from chapter_10_ingestion/vector_store, constructs a context-grounded prompt, calls ollama.chat(model='llama3.2', ...), and prints the RAG answer."
+        }
+      ]
+    },
+    {
+      "name": "strutural flow info",
+      "role": "Repository structure, flow documentation, and interactive diagram",
+      "files": [
+        {
+          "path": "strutural flow info/structural_flow_diagram.html",
+          "type": "interactive_diagram",
+          "functionality": "Self-contained interactive HTML/SVG structural tree diagram and expandable directory explorer."
+        },
+        {
+          "path": "strutural flow info/structural_flow_info.md",
+          "type": "documentation",
+          "functionality": "Documents the directory tree, conceptual RAG pipeline Mermaid diagram, and folder/file tables."
+        },
+        {
+          "path": "strutural flow info/structural_flow_info.json",
+          "type": "specification",
+          "functionality": "Machine-readable JSON catalog of pipeline stages, folders, and files."
         }
       ]
     }

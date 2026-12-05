@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG ENG — Structural Flow Diagram</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --accent: #eff6ff;
+      --chart-1: #0284c7;
+      --chart-4: #7c3aed;
+      --success: #16a34a;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --border: #1f2937;
+        --card-border: #1f2937;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --accent: #1e293b;
+        --chart-1: #38bdf8;
+        --chart-4: #a78bfa;
+        --success: #22c55e;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+
+    h1 {
+      margin: 2px 0 4px 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    svg#tree-svg {
+      width: 100%;
+      min-width: 820px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .hidden { display: none !important; }
+
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .explorer-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .tree-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tree-list {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .tree-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .tree-row:hover,
+    .tree-row.selected {
+      background: var(--accent);
+    }
+
+    .tree-row-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .tree-toggle {
+      width: 14px;
+      text-align: center;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .tree-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tree-name.folder { font-weight: 700; }
+
+    .tree-badge {
+      color: var(--muted);
+      flex-shrink: 0;
+      font-size: 12px;
+    }
+
+    .inspector-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .inspector-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .pill {
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .mono-path {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .mono-muted {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .desc-text {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .children-box {
+      border-top: 1px solid var(--card-border);
+      margin-top: 12px;
+      padding-top: 10px;
+    }
+
+    .children-list {
+      margin: 6px 0 0 0;
+      padding-left: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header & View Switcher -->
+    <header class="card header">
+      <div>
+        <div class="eyebrow">Directory Hierarchy</div>
+        <h1>RAG ENG — Structural Flow Diagram</h1>
+        <p class="subtitle">Parent-child structure of every folder, subfolder, and file. Click any node to inspect its role.</p>
+      </div>
+      <div class="btn-group" role="tablist">
+        <button data-view="graph" class="btn view-btn active">Visual Tree Graph</button>
+        <button data-view="explorer" class="btn view-btn">Expandable Tree + Inspector</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: VISUAL SVG STRUCTURAL TREE -->
+    <section id="view-graph" class="card">
+      <div class="legend">
+        <div class="legend-items">
+          <span class="legend-item"><span class="swatch" style="background: var(--chart-1)"></span> Building Blocks</span>
+          <span class="legend-item"><span class="swatch" style="background: var(--primary)"></span> Chapter Pipeline</span>
+          <span class="legend-item"><span class="swatch" style="background: var(--chart-4)"></span> Data / Vector Store</span>
+          <span class="legend-item"><span class="swatch" style="background: var(--muted)"></span> Root / Docs / IDE</span>
+        </div>
+        <span class="subtitle">Click any box to inspect details below</span>
+      </div>
+
+      <div class="svg-wrap">
+        <svg id="tree-svg" viewBox="0 0 920 820" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </section>
+
+    <!-- VIEW 2: EXPANDABLE DIRECTORY TREE -->
+    <section id="view-explorer" class="explorer-grid hidden">
+      <div class="card">
+        <div class="tree-header">
+          <h2>Workspace Tree</h2>
+          <div class="btn-group">
+            <button id="expand-all" class="btn">Expand All</button>
+            <button id="collapse-all" class="btn">Collapse All</button>
+          </div>
+        </div>
+        <div id="tree-list" class="tree-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow" style="margin-bottom: 10px;">Selected Node Details</div>
+        <div id="explorer-detail"></div>
+      </div>
+    </section>
+
+    <!-- SHARED BOTTOM INSPECTOR -->
+    <section id="graph-inspector" class="card">
+      <div class="inspector-top">
+        <div class="inspector-title">
+          <span id="gi-badge" class="pill">Project Root</span>
+          <span id="gi-path" class="mono-path">RAG ENG/</span>
+        </div>
+        <span id="gi-tech" class="mono-muted">Python 3.10+ • 13 Folders</span>
+      </div>
+      <p id="gi-desc" class="desc-text">Click any folder or file node in the structural diagram above to inspect its exact path, type, dependencies, and functionality.</p>
+    </section>
+
+  </div>
+
+  <script>
+    const TREE = {
+      id: "root",
+      name: "RAG ENG/",
+      path: "RAG ENG/",
+      category: "root",
+      badge: "Project Root",
+      tech: "Python 3.10+ • 13 Folders",
+      desc: "Root workspace containing foundational RAG concept folders, an integrated chapter-by-chapter RAG pipeline, project dependencies, and architecture documentation.",
+      children: [
+        {
+          id: "agents",
+          name: "AGENTS.md",
+          path: "AGENTS.md",
+          category: "meta",
+          badge: "Workspace Rules",
+          tech: "Markdown",
+          desc: "Enforces automatic updates to strutural flow info/ diagrams and docs whenever folders or files are added."
+        },
+        {
+          id: "gitignore",
+          name: ".gitignore",
+          path: ".gitignore",
+          category: "meta",
+          badge: "Git Config",
+          tech: "Git",
+          desc: "Excludes __pycache__/, *.py[cod], .venv/, venv/, .env, vector_store/, **/vector_store/, .DS_Store, and Thumbs.db."
+        },
+        {
+          id: "readme",
+          name: "README.md",
+          path: "README.md",
+          category: "meta",
+          badge: "Documentation",
+          tech: "Markdown",
+          desc: "Provides the project layout table, virtual environment setup, pip install steps, Ollama setup, and example run commands."
+        },
+        {
+          id: "reqs",
+          name: "requirements.txt",
+          path: "requirements.txt",
+          category: "meta",
+          badge: "Dependencies",
+          tech: "pip",
+          desc: "Lists chromadb, langchain-text-splitters, ollama, pypdf, python-dotenv, scikit-learn, sentence-transformers, and tiktoken."
+        },
+        {
+          id: "vscode",
+          name: ".vscode/",
+          path: ".vscode/",
+          category: "meta",
+          badge: "IDE Config Folder",
+          tech: "VS Code",
+          desc: "Workspace editor configuration folder.",
+          children: [
+            {
+              id: "vscode-settings",
+              name: "settings.json",
+              path: ".vscode/settings.json",
+              category: "meta",
+              badge: "JSON Config",
+              tech: "VS Code",
+              desc: "Sets \"git.ignoreLimitWarning\": true so VS Code does not warn on large ignored directories."
+            }
+          ]
+        },
+        {
+          id: "text_processing",
+          name: "text_processing/",
+          path: "text_processing/",
+          category: "blocks",
+          badge: "Building Block",
+          tech: "Python stdlib",
+          desc: "Demonstrates basic word-level text chunking with sliding-window overlap.",
+          children: [
+            {
+              id: "tp-chunk",
+              name: "chunk.py",
+              path: "text_processing/chunk.py",
+              category: "blocks",
+              badge: "Python Script",
+              tech: "Python stdlib",
+              desc: "Splits a sample string on whitespace with chunk_size=5, overlap=2 (step=3) and prints each chunk."
+            }
+          ]
+        },
+        {
+          id: "chunking",
+          name: "chunking/",
+          path: "chunking/",
+          category: "blocks",
+          badge: "Building Block",
+          tech: "langchain-text-splitters",
+          desc: "Demonstrates recursive character-based text splitting with LangChain.",
+          children: [
+            {
+              id: "ch-chunking",
+              name: "chunking.py",
+              path: "chunking/chunking.py",
+              category: "blocks",
+              badge: "Python Script",
+              tech: "RecursiveCharacterTextSplitter",
+              desc: "Splits a multi-line FastAPI/Pydantic sample text using chunk_size=50 and chunk_overlap=10."
+            }
+          ]
+        },
+        {
+          id: "tokenization",
+          name: "tokenization/",
+          path: "tokenization/",
+          category: "blocks",
+          badge: "Building Block",
+          tech: "tiktoken",
+          desc: "Demonstrates how text is converted into LLM tokens and counted.",
+          children: [
+            {
+              id: "tok-counter",
+              name: "token_counter.py",
+              path: "tokenization/token_counter.py",
+              category: "blocks",
+              badge: "Python Script",
+              tech: "tiktoken (cl100k_base)",
+              desc: "Encodes 'I am learning RAG engineering with Python.' and prints the token IDs and total token count."
+            }
+          ]
+        },
+        {
+          id: "embeddings",
+          name: "embeddings/",
+          path: "embeddings/",
+          category: "blocks",
+          badge: "Building Block",
+          tech: "sentence-transformers, scikit-learn",
+          desc: "Covers generating 384-dimensional dense sentence embeddings and computing cosine similarity.",
+          children: [
+            {
+              id: "emb-py",
+              name: "embedding.py",
+              path: "embeddings/embedding.py",
+              category: "blocks",
+              badge: "Python Script",
+              tech: "all-MiniLM-L6-v2",
+              desc: "Encodes 'I love Python programming' into a 384-D vector and prints the vector and its length."
+            },
+            {
+              id: "emb-sim",
+              name: "similarity_demo.py",
+              path: "embeddings/similarity_demo.py",
+              category: "blocks",
+              badge: "Python Script",
+              tech: "cosine_similarity",
+              desc: "Encodes 3 sentences and computes cosine similarity between the first sentence and the other two."
+            },
+            {
+              id: "emb-notes",
+              name: "embedding_notes.txt",
+              path: "embeddings/embedding_notes.txt",
+              category: "meta",
+              badge: "Notes",
+              tech: "Plain Text",
+              desc: "Explains how embedding.py works and what the 384-dimensional semantic vector output represents."
+            }
+          ]
+        },
+        {
+          id: "vector_database",
+          name: "vector_database/",
+          path: "vector_database/",
+          category: "blocks",
+          badge: "Building Block",
+          tech: "chromadb",
+          desc: "Demonstrates local on-disk vector storage using ChromaDB.",
+          children: [
+            {
+              id: "vdb-py",
+              name: "vector_db.py",
+              path: "vector_database/vector_db.py",
+              category: "blocks",
+              badge: "Python Script",
+              tech: "chromadb.PersistentClient",
+              desc: "Creates a persistent Chroma client at vector_database/vector_store and upserts 2 sample sentences into 'rag_documents'."
+            }
+          ]
+        },
+        {
+          id: "prompting",
+          name: "prompting/",
+          path: "prompting/",
+          category: "blocks",
+          badge: "Building Block",
+          tech: "Python stdlib",
+          desc: "Demonstrates structured prompt template construction.",
+          children: [
+            {
+              id: "prm-py",
+              name: "prompt.py",
+              path: "prompting/prompt.py",
+              category: "blocks",
+              badge: "Python Script",
+              tech: "str.format",
+              desc: "Defines create_prompt(topic, level) for an AI programming tutor and prints a sample prompt."
+            }
+          ]
+        },
+        {
+          id: "llm_integration",
+          name: "llm_integration/",
+          path: "llm_integration/",
+          category: "blocks",
+          badge: "Building Block",
+          tech: "ollama, python-dotenv",
+          desc: "Demonstrates invoking a local Ollama LLM with optional .env configuration.",
+          children: [
+            {
+              id: "llm-env",
+              name: ".env",
+              path: "llm_integration/.env",
+              category: "meta",
+              badge: "Environment Config",
+              tech: "dotenv",
+              desc: "Optional local environment overrides (e.g., OLLAMA_MODEL, OLLAMA_HOST); ignored by Git."
+            },
+            {
+              id: "llm-main",
+              name: "main.py",
+              path: "llm_integration/main.py",
+              category: "blocks",
+              badge: "Python Script",
+              tech: "ollama.chat",
+              desc: "Loads .env, reads OLLAMA_MODEL (default 'llama3.2'), sends a prompt via ollama.chat, and prints the reply."
+            }
+          ]
+        },
+        {
+          id: "ch08",
+          name: "chapter_08_document_loading/",
+          path: "chapter_08_document_loading/",
+          category: "chapters",
+          badge: "Pipeline Stage 1",
+          tech: "pypdf",
+          desc: "Extracts raw text from a sample PDF document.",
+          children: [
+            {
+              id: "ch08-py",
+              name: "load_pdf.py",
+              path: "chapter_08_document_loading/load_pdf.py",
+              category: "chapters",
+              badge: "Python Script",
+              tech: "pypdf.PdfReader",
+              desc: "Reads documents/fastapi_tutorial.pdf, joins non-empty page text, raises ValueError if empty, and prints it."
+            },
+            {
+              id: "ch08-docs",
+              name: "documents/",
+              path: "chapter_08_document_loading/documents/",
+              category: "data",
+              badge: "Data Subfolder",
+              tech: "PDF Storage",
+              desc: "Holds input documents for Chapter 08.",
+              children: [
+                {
+                  id: "ch08-pdf",
+                  name: "fastapi_tutorial.pdf",
+                  path: "chapter_08_document_loading/documents/fastapi_tutorial.pdf",
+                  category: "data",
+                  badge: "Source PDF",
+                  tech: "PDF",
+                  desc: "Sample FastAPI tutorial PDF read by load_pdf.py."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "ch10",
+          name: "chapter_10_ingestion/",
+          path: "chapter_10_ingestion/",
+          category: "chapters",
+          badge: "Pipeline Stage 2",
+          tech: "pypdf, LangChain, SentenceTransformer, ChromaDB",
+          desc: "End-to-end PDF-to-ChromaDB ingestion pipeline and persistent vector database.",
+          children: [
+            {
+              id: "ch10-py",
+              name: "ingestion.py",
+              path: "chapter_10_ingestion/ingestion.py",
+              category: "chapters",
+              badge: "Python Script",
+              tech: "Chunk + Embed + Upsert",
+              desc: "Splits PDF pages (500 chars / 50 overlap), generates normalized all-MiniLM-L6-v2 embeddings, and upserts to ChromaDB."
+            },
+            {
+              id: "ch10-docs",
+              name: "documents/",
+              path: "chapter_10_ingestion/documents/",
+              category: "data",
+              badge: "Data Subfolder",
+              tech: "PDF Storage",
+              desc: "Holds input documents for Chapter 10 ingestion.",
+              children: [
+                {
+                  id: "ch10-pdf",
+                  name: "fastapi_tutorial.pdf",
+                  path: "chapter_10_ingestion/documents/fastapi_tutorial.pdf",
+                  category: "data",
+                  badge: "Source PDF",
+                  tech: "PDF",
+                  desc: "Sample FastAPI tutorial PDF ingested by ingestion.py."
+                }
+              ]
+            },
+            {
+              id: "ch10-vs",
+              name: "vector_store/",
+              path: "chapter_10_ingestion/vector_store/",
+              category: "data",
+              badge: "Vector DB Subfolder",
+              tech: "ChromaDB Persistence",
+              desc: "Generated on-disk ChromaDB store queried by Chapters 11 and 12 (git-ignored).",
+              children: [
+                {
+                  id: "ch10-sqlite",
+                  name: "chroma.sqlite3",
+                  path: "chapter_10_ingestion/vector_store/chroma.sqlite3",
+                  category: "data",
+                  badge: "SQLite DB",
+                  tech: "ChromaDB Metadata/Store",
+                  desc: "SQLite database storing ChromaDB collection metadata, documents, and IDs."
+                },
+                {
+                  id: "ch10-uuid",
+                  name: "1a4d9e36-...-483b/",
+                  path: "chapter_10_ingestion/vector_store/1a4d9e36-7e1e-4e0f-911d-2a5792da483b/",
+                  category: "data",
+                  badge: "HNSW Segment Dir",
+                  tech: "ChromaDB Vector Index",
+                  desc: "Persisted HNSW cosine index segment files for collection 'rag_documents'."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "ch11",
+          name: "chapter_11_retrieval/",
+          path: "chapter_11_retrieval/",
+          category: "chapters",
+          badge: "Pipeline Stage 3",
+          tech: "chromadb, sentence-transformers",
+          desc: "Queries the persisted ChromaDB store using semantic vector search.",
+          children: [
+            {
+              id: "ch11-py",
+              name: "retrieval.py",
+              path: "chapter_11_retrieval/retrieval.py",
+              category: "chapters",
+              badge: "Python Script",
+              tech: "collection.query(n_results=3)",
+              desc: "Encodes a question with all-MiniLM-L6-v2 and prints the top 3 matching chunks, metadata, and distances."
+            }
+          ]
+        },
+        {
+          id: "ch12",
+          name: "chapter_12_generation/",
+          path: "chapter_12_generation/",
+          category: "chapters",
+          badge: "Pipeline Stage 4",
+          tech: "chromadb, sentence-transformers, ollama",
+          desc: "Complete end-to-end RAG retrieval and answer generation.",
+          children: [
+            {
+              id: "ch12-py",
+              name: "generation.py",
+              path: "chapter_12_generation/generation.py",
+              category: "chapters",
+              badge: "Python Script",
+              tech: "RAG + Ollama (llama3.2)",
+              desc: "Retrieves top 3 chunks from chapter_10_ingestion/vector_store, constructs a context-only prompt, and prints llama3.2's answer."
+            }
+          ]
+        },
+        {
+          id: "sfi",
+          name: "strutural flow info/",
+          path: "strutural flow info/",
+          category: "meta",
+          badge: "Architecture Docs",
+          tech: "Markdown, JSON & HTML",
+          desc: "Contains written, machine-readable, and visual structural documentation of the project.",
+          children: [
+            {
+              id: "sfi-md",
+              name: "structural_flow_info.md",
+              path: "strutural flow info/structural_flow_info.md",
+              category: "meta",
+              badge: "Markdown Doc",
+              tech: "Markdown + Mermaid",
+              desc: "Full repository tree, Mermaid pipeline diagram, and file-level functionality tables."
+            },
+            {
+              id: "sfi-json",
+              name: "structural_flow_info.json",
+              path: "strutural flow info/structural_flow_info.json",
+              category: "meta",
+              badge: "JSON Spec",
+              tech: "JSON",
+              desc: "Structured JSON representation of the 8 pipeline stages, folders, and files."
+            },
+            {
+              id: "sfi-html",
+              name: "structural_flow_diagram.html",
+              path: "strutural flow info/structural_flow_diagram.html",
+              category: "meta",
+              badge: "Interactive Diagram",
+              tech: "HTML + SVG + JS",
+              desc: "Self-contained interactive structural flow diagram and expandable workspace tree explorer."
+            }
+          ]
+        }
+      ]
+    };
+
+    const CAT_COLOR = {
+      root: "var(--primary)",
+      blocks: "var(--chart-1)",
+      chapters: "var(--primary)",
+      data: "var(--chart-4)",
+      meta: "var(--muted)"
+    };
+
+    const giBadge = document.getElementById("gi-badge");
+    const giPath = document.getElementById("gi-path");
+    const giTech = document.getElementById("gi-tech");
+    const giDesc = document.getElementById("gi-desc");
+    const explorerDetail = document.getElementById("explorer-detail");
+
+    function selectNode(node) {
+      giBadge.textContent = node.badge;
+      giPath.textContent = node.path;
+      giTech.textContent = node.tech;
+      giDesc.textContent = node.desc;
+
+      explorerDetail.innerHTML = `
+        <div class="inspector-top" style="margin-bottom: 6px;">
+          <span class="pill">${node.badge}</span>
+          <span class="mono-muted">${node.tech}</span>
+        </div>
+        <div class="mono-path" style="margin-bottom: 8px;">${node.path}</div>
+        <p class="desc-text" style="color: var(--fg);">${node.desc}</p>
+        ${node.children ? `<div class="children-box"><div class="subtitle" style="font-weight: 600;">Contains (${node.children.length}):</div><ul class="children-list">${node.children.map(c => `<li>${c.name}</li>`).join("")}</ul></div>` : ""}
+      `;
+
+      document.querySelectorAll(".svg-node-rect").forEach((r) => {
+        r.setAttribute("fill", r.dataset.id === node.id ? "var(--accent)" : "var(--card)");
+      });
+      document.querySelectorAll(".tree-row").forEach((r) => {
+        r.classList.toggle("selected", r.dataset.id === node.id);
+      });
+    }
+
+    function buildSvgTree() {
+      const svg = document.getElementById("tree-svg");
+      const ns = "http://www.w3.org/2000/svg";
+      const rows = [];
+
+      TREE.children.forEach((l1) => {
+        if (!l1.children || !l1.children.length) {
+          rows.push({ l1, l2: null, l3: null });
+        } else {
+          l1.children.forEach((l2) => {
+            if (!l2.children || !l2.children.length) {
+              rows.push({ l1, l2, l3: null });
+            } else {
+              l2.children.forEach((l3) => {
+                rows.push({ l1, l2, l3 });
+              });
+            }
+          });
+        }
+      });
+
+      const rowH = 28;
+      const startY = 20;
+      const totalH = startY + rows.length * rowH + 16;
+      svg.setAttribute("viewBox", `0 0 920 ${totalH}`);
+
+      const colX = { root: 14, l1: 168, l2: 438, l3: 685 };
+      const colW = { root: 110, l1: 222, l2: 208, l3: 215 };
+      const boxH = 22;
+
+      rows.forEach((r, idx) => { r.y = startY + idx * rowH + boxH / 2; });
+
+      const l1Groups = new Map();
+      const l2Groups = new Map();
+      rows.forEach((r) => {
+        if (!l1Groups.has(r.l1.id)) l1Groups.set(r.l1.id, { node: r.l1, ys: [] });
+        l1Groups.get(r.l1.id).ys.push(r.y);
+        if (r.l2) {
+          if (!l2Groups.has(r.l2.id)) l2Groups.set(r.l2.id, { node: r.l2, parentId: r.l1.id, ys: [] });
+          l2Groups.get(r.l2.id).ys.push(r.y);
+        }
+      });
+
+      const avg = (arr) => (arr[0] + arr[arr.length - 1]) / 2;
+      const rootY = totalH / 2;
+
+      function addPath(d) {
+        const p = document.createElementNS(ns, "path");
+        p.setAttribute("d", d);
+        p.setAttribute("fill", "none");
+        p.setAttribute("stroke", "var(--border)");
+        p.setAttribute("stroke-width", "1.4");
+        svg.appendChild(p);
+      }
+
+      function addNodeBox(x, yCenter, w, node) {
+        const g = document.createElementNS(ns, "g");
+        g.style.cursor = "pointer";
+        const rect = document.createElementNS(ns, "rect");
+        rect.setAttribute("x", x);
+        rect.setAttribute("y", yCenter - boxH / 2);
+        rect.setAttribute("width", w);
+        rect.setAttribute("height", boxH);
+        rect.setAttribute("rx", "5");
+        rect.setAttribute("fill", "var(--card)");
+        rect.setAttribute("stroke", CAT_COLOR[node.category] || "var(--border)");
+        rect.setAttribute("stroke-width", "1.4");
+        rect.setAttribute("class", "svg-node-rect");
+        rect.dataset.id = node.id;
+
+        const text = document.createElementNS(ns, "text");
+        text.setAttribute("x", x + 8);
+        text.setAttribute("y", yCenter + 4);
+        text.setAttribute("font-size", "12");
+        text.setAttribute("font-family", "ui-monospace, SFMono-Regular, Menlo, monospace");
+        text.setAttribute("font-weight", node.children ? "700" : "400");
+        text.setAttribute("fill", "var(--fg)");
+        text.textContent = node.name;
+
+        g.appendChild(rect);
+        g.appendChild(text);
+        g.addEventListener("click", () => selectNode(node));
+        svg.appendChild(g);
+      }
+
+      const l1Centers = [];
+      l1Groups.forEach((grp) => {
+        const cy = avg(grp.ys);
+        l1Centers.push({ cy, grp });
+        const midX = colX.root + colW.root + 22;
+        addPath(`M ${colX.root + colW.root} ${rootY} L ${midX} ${rootY} L ${midX} ${cy} L ${colX.l1} ${cy}`);
+      });
+
+      l2Groups.forEach((grp) => {
+        const pCy = avg(l1Groups.get(grp.parentId).ys);
+        const cy = avg(grp.ys);
+        const midX = colX.l1 + colW.l1 + 22;
+        addPath(`M ${colX.l1 + colW.l1} ${pCy} L ${midX} ${pCy} L ${midX} ${cy} L ${colX.l2} ${cy}`);
+      });
+
+      rows.forEach((r) => {
+        if (r.l3) {
+          const pCy = avg(l2Groups.get(r.l2.id).ys);
+          const midX = colX.l2 + colW.l2 + 20;
+          addPath(`M ${colX.l2 + colW.l2} ${pCy} L ${midX} ${pCy} L ${midX} ${r.y} L ${colX.l3} ${r.y}`);
+        }
+      });
+
+      addNodeBox(colX.root, rootY, colW.root, TREE);
+      l1Centers.forEach(({ cy, grp }) => addNodeBox(colX.l1, cy, colW.l1, grp.node));
+      l2Groups.forEach((grp) => addNodeBox(colX.l2, avg(grp.ys), colW.l2, grp.node));
+      rows.forEach((r) => { if (r.l3) addNodeBox(colX.l3, r.y, colW.l3, r.l3); });
+    }
+
+    const expanded = new Set(["root", "ch08", "ch10", "embeddings", "sfi"]);
+
+    function renderTreeList() {
+      const container = document.getElementById("tree-list");
+      container.innerHTML = "";
+
+      function renderNode(node, depth) {
+        const hasChildren = !!(node.children && node.children.length);
+        const isOpen = expanded.has(node.id);
+        const row = document.createElement("div");
+        row.className = "tree-row";
+        row.style.paddingLeft = `${depth * 16 + 8}px`;
+        row.dataset.id = node.id;
+
+        const left = document.createElement("div");
+        left.className = "tree-row-left";
+
+        const toggle = document.createElement("span");
+        toggle.className = "tree-toggle";
+        toggle.textContent = hasChildren ? (isOpen ? "▾" : "▸") : "•";
+
+        const label = document.createElement("span");
+        label.className = hasChildren ? "tree-name folder" : "tree-name";
+        label.textContent = node.name;
+
+        left.appendChild(toggle);
+        left.appendChild(label);
+
+        const right = document.createElement("span");
+        right.className = "tree-badge";
+        right.textContent = node.badge;
+
+        row.appendChild(left);
+        row.appendChild(right);
+
+        row.addEventListener("click", () => {
+          if (hasChildren) {
+            if (expanded.has(node.id)) expanded.delete(node.id);
+            else expanded.add(node.id);
+            renderTreeList();
+          }
+          selectNode(node);
+        });
+
+        container.appendChild(row);
+        if (hasChildren && isOpen) {
+          node.children.forEach((child) => renderNode(child, depth + 1));
+        }
+      }
+
+      renderNode(TREE, 0);
+    }
+
+    function collectFolderIds(node, set) {
+      if (node.children && node.children.length) {
+        set.add(node.id);
+        node.children.forEach((c) => collectFolderIds(c, set));
+      }
+    }
+
+    document.getElementById("expand-all").addEventListener("click", () => {
+      collectFolderIds(TREE, expanded);
+      renderTreeList();
+    });
+    document.getElementById("collapse-all").addEventListener("click", () => {
+      expanded.clear();
+      expanded.add("root");
+      renderTreeList();
+    });
+
+    const viewBtns = document.querySelectorAll(".view-btn");
+    const viewGraph = document.getElementById("view-graph");
+    const viewExplorer = document.getElementById("view-explorer");
+    const graphInspector = document.getElementById("graph-inspector");
+
+    viewBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const isGraph = btn.dataset.view === "graph";
+        viewGraph.classList.toggle("hidden", !isGraph);
+        graphInspector.classList.toggle("hidden", !isGraph);
+        viewExplorer.classList.toggle("hidden", isGraph);
+        viewBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    buildSvgTree();
+    renderTreeList();
+    selectNode(TREE);
+  </script>
+</body>
+</html>
