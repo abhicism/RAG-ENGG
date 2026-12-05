@@ -1,5 +1,6 @@
 """End-to-end RAG generation: retrieve context from ChromaDB and answer with Ollama."""
 
+import os
 from pathlib import Path
 
 import chromadb
@@ -8,7 +9,7 @@ from sentence_transformers import SentenceTransformer
 
 
 # 1. Connect to the persistent ChromaDB created in chapter_10_ingestion
-BASE_DIR = Path(__file__).parent.parent  # Go up from chapter_12_generation/ to project root
+BASE_DIR = Path(__file__).resolve().parent.parent  # Go up from chapter_12_generation/ to project root
 DB_PATH = BASE_DIR / "chapter_10_ingestion" / "vector_store"
 
 client = chromadb.PersistentClient(
@@ -43,7 +44,8 @@ results = collection.query(
 )
 
 # results["documents"] is a list of lists (one list per query); index [0] gets our query's chunks
-retrieved_chunks = results["documents"][0]
+documents = results.get("documents") or []
+retrieved_chunks = documents[0] if documents else []
 
 if not retrieved_chunks:
     raise ValueError("No relevant documents found.")
@@ -70,9 +72,10 @@ Answer:
 """
 
 
-# 8. Send the prompt to the local Ollama model (llama3.2)
+# 8. Send the prompt to the local Ollama model (defaults to installed llama3.2:1b)
+ollama_model = os.getenv("OLLAMA_MODEL", "llama3.2:1b")
 response = ollama.chat(
-    model="llama3.2",
+    model=ollama_model,
     messages=[
         {
             "role": "user",
