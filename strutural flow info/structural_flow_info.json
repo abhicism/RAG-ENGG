@@ -87,7 +87,15 @@
       "folder": "chapter_13_fastapi",
       "entry_point": "chapter_13_fastapi/main.py",
       "libraries": ["fastapi", "pydantic", "chromadb", "sentence-transformers", "ollama", "uvicorn"],
-      "description": "Exposes a POST /ask HTTP endpoint that embeds the user question, retrieves top 3 matching chunks from ChromaDB, and returns an Ollama-generated RAG answer."
+      "description": "Exposes a POST /ask HTTP endpoint that embeds the user question, retrieves top 3 matching chunks from ChromaDB, and returns an Ollama-generated (llama3.2) RAG answer."
+    },
+    {
+      "stage": 10,
+      "name": "Frontend UI (React + Vite)",
+      "folder": "chapter_14_frontend",
+      "entry_point": "chapter_14_frontend/src/App.tsx",
+      "libraries": ["react", "react-dom", "vite", "typescript", "oxlint"],
+      "description": "React 19 + TypeScript + Vite 8 frontend scaffold ready to connect to the FastAPI POST /ask endpoint (currently contains the Vite starter UI)."
     }
   ],
   "folders": [
@@ -286,14 +294,120 @@
         {
           "path": "chapter_13_fastapi/main.py",
           "type": "python_script",
-          "functionality": "Initializes FastAPI(title='RAG Assistant'), loads SentenceTransformer('all-MiniLM-L6-v2') and chapter_10_ingestion/vector_store, and defines POST /ask to retrieve top 3 chunks, call Ollama (default 'llama3.2:1b'), and return question, answer, and retrieved_chunks."
+          "functionality": "Initializes FastAPI(title='RAG Assistant') with CORSMiddleware for http://localhost:5173, loads SentenceTransformer('all-MiniLM-L6-v2') and chapter_10_ingestion/vector_store, and defines POST /ask to retrieve top 3 chunks, call Ollama (model='llama3.2'), and return question, answer, and retrieved_chunks."
+        }
+      ]
+    },
+    {
+      "name": "chapter_14_frontend",
+      "role": "React + TypeScript + Vite frontend scaffold for the RAG application",
+      "files": [
+        {
+          "path": "chapter_14_frontend/.gitignore",
+          "type": "config",
+          "functionality": "Ignores frontend build outputs (dist, dist-ssr), logs, node_modules, local env files, and IDE metadata."
+        },
+        {
+          "path": "chapter_14_frontend/.oxlintrc.json",
+          "type": "config",
+          "functionality": "Configures Oxlint with react, typescript, and oxc plugins plus React Hooks and fast-refresh export rules."
+        },
+        {
+          "path": "chapter_14_frontend/README.md",
+          "type": "documentation",
+          "functionality": "Default React + TypeScript + Vite + Oxlint template guide."
+        },
+        {
+          "path": "chapter_14_frontend/index.html",
+          "type": "html",
+          "functionality": "HTML shell mounting #root and loading /src/main.tsx."
+        },
+        {
+          "path": "chapter_14_frontend/package.json",
+          "type": "dependencies",
+          "functionality": "Defines chapter_14_frontend scripts (dev, build, lint, preview), React 19, Vite 8, TypeScript, and Oxlint dependencies."
+        },
+        {
+          "path": "chapter_14_frontend/package-lock.json",
+          "type": "lockfile",
+          "functionality": "Locks resolved npm package versions for chapter_14_frontend."
+        },
+        {
+          "path": "chapter_14_frontend/tsconfig.json",
+          "type": "config",
+          "functionality": "Root TypeScript project references linking tsconfig.app.json and tsconfig.node.json."
+        },
+        {
+          "path": "chapter_14_frontend/tsconfig.app.json",
+          "type": "config",
+          "functionality": "TypeScript compiler configuration for browser source files under src/."
+        },
+        {
+          "path": "chapter_14_frontend/tsconfig.node.json",
+          "type": "config",
+          "functionality": "TypeScript compiler configuration for Node/Vite tooling (vite.config.ts)."
+        },
+        {
+          "path": "chapter_14_frontend/vite.config.ts",
+          "type": "config",
+          "functionality": "Vite configuration enabling @vitejs/plugin-react and Vite devtools during serve."
+        },
+        {
+          "path": "chapter_14_frontend/public/favicon.svg",
+          "type": "asset_svg",
+          "functionality": "Browser tab favicon SVG."
+        },
+        {
+          "path": "chapter_14_frontend/public/icons.svg",
+          "type": "asset_svg",
+          "functionality": "SVG icon sprite sheet used by App.tsx."
+        },
+        {
+          "path": "chapter_14_frontend/src/main.tsx",
+          "type": "typescript_react",
+          "functionality": "React 19 entry point importing index.css and mounting <App /> inside <StrictMode>."
+        },
+        {
+          "path": "chapter_14_frontend/src/App.tsx",
+          "type": "typescript_react",
+          "functionality": "Starter React component with interactive counter and template links (scaffold ready to connect to FastAPI POST /ask)."
+        },
+        {
+          "path": "chapter_14_frontend/src/App.css",
+          "type": "stylesheet",
+          "functionality": "Component styles for App.tsx."
+        },
+        {
+          "path": "chapter_14_frontend/src/index.css",
+          "type": "stylesheet",
+          "functionality": "Global base styles imported by src/main.tsx."
+        },
+        {
+          "path": "chapter_14_frontend/src/assets/hero.png",
+          "type": "asset_image",
+          "functionality": "Starter hero PNG image displayed in App.tsx."
+        },
+        {
+          "path": "chapter_14_frontend/src/assets/react.svg",
+          "type": "asset_svg",
+          "functionality": "React logo SVG asset imported in App.tsx."
+        },
+        {
+          "path": "chapter_14_frontend/src/assets/vite.svg",
+          "type": "asset_svg",
+          "functionality": "Vite logo SVG asset imported in App.tsx."
         }
       ]
     },
     {
       "name": "strutural flow info",
-      "role": "Repository structure, flow documentation, and interactive diagram",
+      "role": "Repository structure, flow documentation, offline PDF export, and interactive diagram",
       "files": [
+        {
+          "path": "strutural flow info/RAG_ENG_Project_Structure_and_Code.pdf",
+          "type": "pdf_documentation",
+          "functionality": "Downloadable offline PDF compiling the full project directory structure, RAG pipeline flow, file inventory, and syntax-highlighted source code."
+        },
         {
           "path": "strutural flow info/structural_flow_diagram.html",
           "type": "interactive_diagram",

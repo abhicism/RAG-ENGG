@@ -44,7 +44,31 @@ RAG ENG/
 │   └── generation.py                   # Retrieves context from ChromaDB and generates an answer via Ollama
 ├── chapter_13_fastapi/                 # FastAPI RAG web service
 │   └── main.py                         # Exposes POST /ask endpoint combining ChromaDB retrieval + Ollama
+├── chapter_14_frontend/                # React + TypeScript + Vite frontend scaffold
+│   ├── .gitignore                      # Ignores node_modules, dist, logs, and IDE files
+│   ├── .oxlintrc.json                  # Oxlint config for React, TypeScript, and Oxc rules
+│   ├── README.md                       # React + TypeScript + Vite template documentation
+│   ├── index.html                      # HTML entry shell mounting #root
+│   ├── package.json                    # Frontend dependencies & scripts (dev, build, lint, preview)
+│   ├── package-lock.json               # Locked npm dependency versions
+│   ├── tsconfig.json                   # Root TypeScript project references
+│   ├── tsconfig.app.json               # TypeScript config for browser src/ code
+│   ├── tsconfig.node.json              # TypeScript config for Vite/Node config
+│   ├── vite.config.ts                  # Vite config with React plugin & serve devtools
+│   ├── public/                         # Static public assets served at root
+│   │   ├── favicon.svg                 # Page favicon
+│   │   └── icons.svg                   # SVG icon sprite sheet
+│   └── src/                            # React + TypeScript application source
+│       ├── App.css                     # Styles for App.tsx
+│       ├── App.tsx                     # Starter React UI component (ready to connect to /ask)
+│       ├── index.css                   # Global base stylesheet
+│       ├── main.tsx                    # React 19 DOM entry point
+│       └── assets/                     # Bundled static media assets
+│           ├── hero.png                # Starter hero graphic
+│           ├── react.svg               # React logo SVG
+│           └── vite.svg                # Vite logo SVG
 └── strutural flow info/                # Repository structure & flow documentation
+    ├── RAG_ENG_Project_Structure_and_Code.pdf  # Offline PDF with full project structure, diagram, and source code
     ├── structural_flow_diagram.html    # Interactive HTML/SVG structural tree diagram & node inspector
     ├── structural_flow_info.md         # Markdown structure tree, Mermaid pipeline, and file tables
     └── structural_flow_info.json       # Machine-readable JSON spec of pipeline stages, folders, and files
@@ -66,6 +90,7 @@ flowchart LR
     F --> G["7. Retrieval<br/>chapter_11_retrieval/retrieval.py<br/>Query Embedding -> Top-K Chunks"]
     G --> H["8. RAG Generation<br/>chapter_12_generation/generation.py<br/>prompting/prompt.py & llm_integration/main.py<br/>(Ollama llama3.2:1b)"]
     H --> I["9. FastAPI RAG Service<br/>chapter_13_fastapi/main.py<br/>(FastAPI POST /ask -> ChromaDB + Ollama)"]
+    I --> J["10. Frontend UI Scaffold<br/>chapter_14_frontend/src/App.tsx<br/>(React 19 + TypeScript + Vite 8)"]
 ```
 
 ---
@@ -149,11 +174,35 @@ flowchart LR
 ### `chapter_13_fastapi/` — FastAPI RAG API Server
 | File | Purpose | Key Details |
 | --- | --- | --- |
-| `chapter_13_fastapi/main.py` | FastAPI RAG service | Initializes `FastAPI(title="RAG Assistant")`, loads `all-MiniLM-L6-v2` and `chapter_10_ingestion/vector_store`, and exposes `POST /ask` (`QuestionRequest`) to retrieve top 3 chunks, query Ollama (`OLLAMA_MODEL`, default `"llama3.2:1b"`), and return `question`, `answer`, and `retrieved_chunks`. |
+| `chapter_13_fastapi/main.py` | FastAPI RAG service | Initializes `FastAPI(title="RAG Assistant")` with `CORSMiddleware` (`http://localhost:5173`), loads `all-MiniLM-L6-v2` and `chapter_10_ingestion/vector_store`, and exposes `POST /ask` (`QuestionRequest`) to retrieve top 3 chunks, query Ollama (`model="llama3.2"`), and return `question`, `answer`, and `retrieved_chunks`. |
+
+### `chapter_14_frontend/` — React + TypeScript + Vite Frontend
+| File | Purpose | Key Details |
+| --- | --- | --- |
+| `chapter_14_frontend/.gitignore` | Frontend Git ignore rules | Excludes `node_modules`, `dist`, `dist-ssr`, logs, `*.local`, and editor directories. |
+| `chapter_14_frontend/.oxlintrc.json` | Oxlint configuration | Enables `react`, `typescript`, and `oxc` plugins with `react/rules-of-hooks` and `react/only-export-components`. |
+| `chapter_14_frontend/README.md` | Frontend template guide | Standard React + TypeScript + Vite + Oxlint template instructions. |
+| `chapter_14_frontend/index.html` | HTML entry document | Defines `<div id="root"></div>` and loads `/src/main.tsx` as an ES module. |
+| `chapter_14_frontend/package.json` | NPM manifest | Defines `dev`, `build`, `lint`, and `preview` scripts with `react` (`^19.3.1`), `react-dom` (`^19.3.1`), `vite` (`^8.4.0`), `typescript` (`~7.0.2`), and `oxlint` (`^1.94.0`). |
+| `chapter_14_frontend/package-lock.json` | NPM lockfile | Pin-locked dependency tree for `chapter_14_frontend` (`node_modules/` installed locally). |
+| `chapter_14_frontend/tsconfig.json` | Root TS config | References `tsconfig.app.json` and `tsconfig.node.json`. |
+| `chapter_14_frontend/tsconfig.app.json` | App TS config | Targets `es2023` + `DOM` with `react-jsx` and strict unused/syntax checks for `src/`. |
+| `chapter_14_frontend/tsconfig.node.json` | Node TS config | Targets `es2023` + `node` (`nodenext`) for `vite.config.ts`. |
+| `chapter_14_frontend/vite.config.ts` | Vite configuration | Registers `@vitejs/plugin-react` and Vite devtools (`apply: 'serve'`). |
+| `chapter_14_frontend/public/favicon.svg` | Site favicon | SVG icon served from `/favicon.svg`. |
+| `chapter_14_frontend/public/icons.svg` | Icon sprite sheet | SVG symbol definitions referenced by `src/App.tsx`. |
+| `chapter_14_frontend/src/main.tsx` | React entry point | Imports `index.css` and mounts `<App />` inside `<StrictMode>` on `#root`. |
+| `chapter_14_frontend/src/App.tsx` | Root React component | Currently holds the Vite + React starter template UI (interactive counter and docs links), ready to connect to `POST /ask`. |
+| `chapter_14_frontend/src/App.css` | Component styles | Styles layout, hero, and buttons for `App.tsx`. |
+| `chapter_14_frontend/src/index.css` | Global styles | Base typography and theme CSS imported in `main.tsx`. |
+| `chapter_14_frontend/src/assets/hero.png` | Hero image asset | Starter PNG asset imported by `App.tsx`. |
+| `chapter_14_frontend/src/assets/react.svg` | React logo asset | React SVG logo imported by `App.tsx`. |
+| `chapter_14_frontend/src/assets/vite.svg` | Vite logo asset | Vite SVG logo imported by `App.tsx`. |
 
 ### `strutural flow info/` — Architecture & Structural Documentation
 | File | Purpose | Key Details |
 | --- | --- | --- |
+| `strutural flow info/RAG_ENG_Project_Structure_and_Code.pdf` | Offline PDF bundle | Printable/downloadable PDF containing the full directory tree, SVG pipeline flow, file inventory, and syntax-highlighted source code across the repository. |
 | `strutural flow info/structural_flow_diagram.html` | Interactive structural diagram | Self-contained HTML/SVG hierarchy tree and expandable folder/file inspector. |
 | `strutural flow info/structural_flow_info.md` | Markdown flow guide | Directory tree, Mermaid pipeline diagram, and folder/file functionality tables. |
-| `strutural flow info/structural_flow_info.json` | JSON specification | Machine-readable catalog of the 9 pipeline stages, folders, and files. |
+| `strutural flow info/structural_flow_info.json` | JSON specification | Machine-readable catalog of the 10 pipeline stages, folders, and files. |

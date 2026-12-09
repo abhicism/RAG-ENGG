@@ -161,7 +161,7 @@
 
     svg#tree-svg {
       width: 100%;
-      min-width: 820px;
+      min-width: 920px;
       height: auto;
       display: block;
       user-select: none;
@@ -333,7 +333,7 @@
       </div>
 
       <div class="svg-wrap">
-        <svg id="tree-svg" viewBox="0 0 935 820" xmlns="http://www.w3.org/2000/svg"></svg>
+        <svg id="tree-svg" viewBox="0 0 1040 1200" xmlns="http://www.w3.org/2000/svg"></svg>
       </div>
     </section>
 
@@ -363,7 +363,7 @@
           <span class="legend-item"><span class="swatch" style="background: var(--chart-1)"></span> Foundational Building Blocks</span>
           <span class="legend-item"><span class="swatch" style="background: var(--primary)"></span> Integrated Chapter Pipeline</span>
         </div>
-        <span class="subtitle">9-Stage End-to-End RAG Progression (click any stage to inspect)</span>
+        <span class="subtitle">10-Stage End-to-End RAG Progression (click any stage to inspect)</span>
       </div>
       <div id="pipeline-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;"></div>
     </section>
@@ -375,7 +375,7 @@
           <span id="gi-badge" class="pill">Project Root</span>
           <span id="gi-path" class="mono-path">RAG ENG/</span>
         </div>
-        <span id="gi-tech" class="mono-muted">Python 3.10+ • 14 Folders</span>
+        <span id="gi-tech" class="mono-muted">Python 3.10+ & React/Vite • 15 Folders</span>
       </div>
       <p id="gi-desc" class="desc-text">Click any folder or file node in the structural diagram above to inspect its exact path, type, dependencies, and functionality.</p>
     </section>
@@ -389,7 +389,7 @@
       path: "RAG ENG/",
       category: "root",
       badge: "Project Root",
-      tech: "Python 3.10+ • 14 Folders",
+      tech: "Python 3.10+ & React/Vite • 15 Folders",
       desc: "Root workspace containing foundational RAG concept folders, an integrated chapter-by-chapter RAG pipeline, project dependencies, and architecture documentation.",
       children: [
         {
@@ -780,7 +780,222 @@
               category: "chapters",
               badge: "Python Script",
               tech: "FastAPI POST /ask",
-              desc: "Initializes FastAPI ('RAG Assistant'), exposes POST /ask (QuestionRequest), embeds with all-MiniLM-L6-v2, queries top 3 chunks from chapter_10_ingestion/vector_store, and returns question, answer (Ollama llama3.2:1b), and retrieved_chunks."
+              desc: "Initializes FastAPI ('RAG Assistant') with CORS middleware for http://localhost:5173, exposes POST /ask (QuestionRequest), embeds with all-MiniLM-L6-v2, queries top 3 chunks from chapter_10_ingestion/vector_store, and returns question, answer (Ollama llama3.2), and retrieved_chunks."
+            }
+          ]
+        },
+        {
+          id: "ch14",
+          name: "chapter_14_frontend/",
+          path: "chapter_14_frontend/",
+          category: "chapters",
+          badge: "Pipeline Stage 6",
+          tech: "React 19, TypeScript, Vite 8, Oxlint",
+          desc: "React + TypeScript + Vite frontend scaffold for the RAG web application (currently contains the Vite starter template).",
+          children: [
+            {
+              id: "ch14-gitignore",
+              name: ".gitignore",
+              path: "chapter_14_frontend/.gitignore",
+              category: "meta",
+              badge: "Git Config",
+              tech: "Git",
+              desc: "Ignores node_modules, dist, dist-ssr, logs, *.local, and editor directories."
+            },
+            {
+              id: "ch14-oxlint",
+              name: ".oxlintrc.json",
+              path: "chapter_14_frontend/.oxlintrc.json",
+              category: "meta",
+              badge: "Linter Config",
+              tech: "Oxlint",
+              desc: "Enables react, typescript, and oxc plugins with React Hooks and fast-refresh export rules."
+            },
+            {
+              id: "ch14-readme",
+              name: "README.md",
+              path: "chapter_14_frontend/README.md",
+              category: "meta",
+              badge: "Documentation",
+              tech: "Markdown",
+              desc: "Default React + TypeScript + Vite + Oxlint template README."
+            },
+            {
+              id: "ch14-html",
+              name: "index.html",
+              path: "chapter_14_frontend/index.html",
+              category: "chapters",
+              badge: "HTML Entry",
+              tech: "HTML5",
+              desc: "Mounts #root and loads /src/main.tsx as an ES module."
+            },
+            {
+              id: "ch14-pkg",
+              name: "package.json",
+              path: "chapter_14_frontend/package.json",
+              category: "meta",
+              badge: "NPM Manifest",
+              tech: "npm / Vite",
+              desc: "Defines dev, build, lint, and preview scripts alongside React 19, Vite 8, TypeScript, and Oxlint."
+            },
+            {
+              id: "ch14-lock",
+              name: "package-lock.json",
+              path: "chapter_14_frontend/package-lock.json",
+              category: "meta",
+              badge: "NPM Lockfile",
+              tech: "npm",
+              desc: "Locked dependency tree for chapter_14_frontend."
+            },
+            {
+              id: "ch14-tsconfig",
+              name: "tsconfig.json",
+              path: "chapter_14_frontend/tsconfig.json",
+              category: "meta",
+              badge: "TS Project Config",
+              tech: "TypeScript",
+              desc: "Root TypeScript project references linking tsconfig.app.json and tsconfig.node.json."
+            },
+            {
+              id: "ch14-tsapp",
+              name: "tsconfig.app.json",
+              path: "chapter_14_frontend/tsconfig.app.json",
+              category: "meta",
+              badge: "TS App Config",
+              tech: "TypeScript",
+              desc: "Compiler configuration for browser source files under src/."
+            },
+            {
+              id: "ch14-tsnode",
+              name: "tsconfig.node.json",
+              path: "chapter_14_frontend/tsconfig.node.json",
+              category: "meta",
+              badge: "TS Node Config",
+              tech: "TypeScript",
+              desc: "Compiler configuration for Node/Vite tooling (vite.config.ts)."
+            },
+            {
+              id: "ch14-vite",
+              name: "vite.config.ts",
+              path: "chapter_14_frontend/vite.config.ts",
+              category: "meta",
+              badge: "Vite Config",
+              tech: "Vite",
+              desc: "Registers @vitejs/plugin-react and Vite devtools during serve."
+            },
+            {
+              id: "ch14-public",
+              name: "public/",
+              path: "chapter_14_frontend/public/",
+              category: "data",
+              badge: "Static Public Dir",
+              tech: "Static Assets",
+              desc: "Public assets served directly from the root path.",
+              children: [
+                {
+                  id: "ch14-favicon",
+                  name: "favicon.svg",
+                  path: "chapter_14_frontend/public/favicon.svg",
+                  category: "data",
+                  badge: "SVG Asset",
+                  tech: "SVG",
+                  desc: "Browser tab favicon icon."
+                },
+                {
+                  id: "ch14-icons",
+                  name: "icons.svg",
+                  path: "chapter_14_frontend/public/icons.svg",
+                  category: "data",
+                  badge: "SVG Sprite",
+                  tech: "SVG",
+                  desc: "Icon sprite sheet referenced by src/App.tsx."
+                }
+              ]
+            },
+            {
+              id: "ch14-src",
+              name: "src/",
+              path: "chapter_14_frontend/src/",
+              category: "chapters",
+              badge: "Frontend Source",
+              tech: "React + TypeScript",
+              desc: "Application source code and bundled media assets.",
+              children: [
+                {
+                  id: "ch14-appcss",
+                  name: "App.css",
+                  path: "chapter_14_frontend/src/App.css",
+                  category: "chapters",
+                  badge: "Stylesheet",
+                  tech: "CSS",
+                  desc: "Component styles for App.tsx."
+                },
+                {
+                  id: "ch14-apptsx",
+                  name: "App.tsx",
+                  path: "chapter_14_frontend/src/App.tsx",
+                  category: "chapters",
+                  badge: "React Component",
+                  tech: "React 19 + TSX",
+                  desc: "Starter React component with counter demo and docs links (ready to connect to POST /ask)."
+                },
+                {
+                  id: "ch14-indexcss",
+                  name: "index.css",
+                  path: "chapter_14_frontend/src/index.css",
+                  category: "chapters",
+                  badge: "Global Styles",
+                  tech: "CSS",
+                  desc: "Global base styles imported by src/main.tsx."
+                },
+                {
+                  id: "ch14-maintsx",
+                  name: "main.tsx",
+                  path: "chapter_14_frontend/src/main.tsx",
+                  category: "chapters",
+                  badge: "React Entry",
+                  tech: "React 19 + TSX",
+                  desc: "Mounts <App /> inside <StrictMode> on #root."
+                },
+                {
+                  id: "ch14-assets",
+                  name: "assets/",
+                  path: "chapter_14_frontend/src/assets/",
+                  category: "data",
+                  badge: "Media Assets",
+                  tech: "PNG & SVG",
+                  desc: "Bundled static image and logo assets imported by App.tsx.",
+                  children: [
+                    {
+                      id: "ch14-hero",
+                      name: "hero.png",
+                      path: "chapter_14_frontend/src/assets/hero.png",
+                      category: "data",
+                      badge: "PNG Image",
+                      tech: "PNG",
+                      desc: "Starter hero image displayed in App.tsx."
+                    },
+                    {
+                      id: "ch14-reactsvg",
+                      name: "react.svg",
+                      path: "chapter_14_frontend/src/assets/react.svg",
+                      category: "data",
+                      badge: "SVG Logo",
+                      tech: "SVG",
+                      desc: "React logo asset imported in App.tsx."
+                    },
+                    {
+                      id: "ch14-vitesvg",
+                      name: "vite.svg",
+                      path: "chapter_14_frontend/src/assets/vite.svg",
+                      category: "data",
+                      badge: "SVG Logo",
+                      tech: "SVG",
+                      desc: "Vite logo asset imported in App.tsx."
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -790,9 +1005,18 @@
           path: "strutural flow info/",
           category: "meta",
           badge: "Architecture Docs",
-          tech: "Markdown, JSON & HTML",
-          desc: "Contains written, machine-readable, and visual structural documentation of the project.",
+          tech: "Markdown, JSON, HTML & PDF",
+          desc: "Contains written, machine-readable, visual, and offline PDF structural documentation of the project.",
           children: [
+            {
+              id: "sfi-pdf",
+              name: "RAG_ENG_Project_Structure_and_Code.pdf",
+              path: "strutural flow info/RAG_ENG_Project_Structure_and_Code.pdf",
+              category: "meta",
+              badge: "Offline PDF",
+              tech: "PDF Document",
+              desc: "Downloadable offline PDF containing the full project directory structure, RAG pipeline diagram, file inventory, and syntax-highlighted source code."
+            },
             {
               id: "sfi-md",
               name: "structural_flow_info.md",
@@ -809,7 +1033,7 @@
               category: "meta",
               badge: "JSON Spec",
               tech: "JSON",
-              desc: "Structured JSON representation of the 9 pipeline stages, folders, and files."
+              desc: "Structured JSON representation of the 10 pipeline stages, folders, and files."
             },
             {
               id: "sfi-html",
@@ -870,14 +1094,20 @@
 
       TREE.children.forEach((l1) => {
         if (!l1.children || !l1.children.length) {
-          rows.push({ l1, l2: null, l3: null });
+          rows.push({ l1, l2: null, l3: null, l4: null });
         } else {
           l1.children.forEach((l2) => {
             if (!l2.children || !l2.children.length) {
-              rows.push({ l1, l2, l3: null });
+              rows.push({ l1, l2, l3: null, l4: null });
             } else {
               l2.children.forEach((l3) => {
-                rows.push({ l1, l2, l3 });
+                if (!l3.children || !l3.children.length) {
+                  rows.push({ l1, l2, l3, l4: null });
+                } else {
+                  l3.children.forEach((l4) => {
+                    rows.push({ l1, l2, l3, l4 });
+                  });
+                }
               });
             }
           });
@@ -887,22 +1117,27 @@
       const rowH = 28;
       const startY = 20;
       const totalH = startY + rows.length * rowH + 16;
-      svg.setAttribute("viewBox", `0 0 935 ${totalH}`);
+      svg.setAttribute("viewBox", `0 0 1040 ${totalH}`);
 
-      const colX = { root: 14, l1: 168, l2: 438, l3: 700 };
-      const colW = { root: 110, l1: 222, l2: 224, l3: 220 };
+      const colX = { root: 14, l1: 156, l2: 416, l3: 676, l4: 886 };
+      const colW = { root: 110, l1: 226, l2: 226, l3: 176, l4: 140 };
       const boxH = 22;
 
       rows.forEach((r, idx) => { r.y = startY + idx * rowH + boxH / 2; });
 
       const l1Groups = new Map();
       const l2Groups = new Map();
+      const l3Groups = new Map();
       rows.forEach((r) => {
         if (!l1Groups.has(r.l1.id)) l1Groups.set(r.l1.id, { node: r.l1, ys: [] });
         l1Groups.get(r.l1.id).ys.push(r.y);
         if (r.l2) {
           if (!l2Groups.has(r.l2.id)) l2Groups.set(r.l2.id, { node: r.l2, parentId: r.l1.id, ys: [] });
           l2Groups.get(r.l2.id).ys.push(r.y);
+        }
+        if (r.l3) {
+          if (!l3Groups.has(r.l3.id)) l3Groups.set(r.l3.id, { node: r.l3, parentId: r.l2.id, ys: [] });
+          l3Groups.get(r.l3.id).ys.push(r.y);
         }
       });
 
@@ -952,32 +1187,40 @@
       l1Groups.forEach((grp) => {
         const cy = avg(grp.ys);
         l1Centers.push({ cy, grp });
-        const midX = colX.root + colW.root + 22;
+        const midX = colX.root + colW.root + 16;
         addPath(`M ${colX.root + colW.root} ${rootY} L ${midX} ${rootY} L ${midX} ${cy} L ${colX.l1} ${cy}`);
       });
 
       l2Groups.forEach((grp) => {
         const pCy = avg(l1Groups.get(grp.parentId).ys);
         const cy = avg(grp.ys);
-        const midX = colX.l1 + colW.l1 + 22;
+        const midX = colX.l1 + colW.l1 + 17;
         addPath(`M ${colX.l1 + colW.l1} ${pCy} L ${midX} ${pCy} L ${midX} ${cy} L ${colX.l2} ${cy}`);
       });
 
+      l3Groups.forEach((grp) => {
+        const pCy = avg(l2Groups.get(grp.parentId).ys);
+        const cy = avg(grp.ys);
+        const midX = colX.l2 + colW.l2 + 17;
+        addPath(`M ${colX.l2 + colW.l2} ${pCy} L ${midX} ${pCy} L ${midX} ${cy} L ${colX.l3} ${cy}`);
+      });
+
       rows.forEach((r) => {
-        if (r.l3) {
-          const pCy = avg(l2Groups.get(r.l2.id).ys);
-          const midX = colX.l2 + colW.l2 + 20;
-          addPath(`M ${colX.l2 + colW.l2} ${pCy} L ${midX} ${pCy} L ${midX} ${r.y} L ${colX.l3} ${r.y}`);
+        if (r.l4) {
+          const pCy = avg(l3Groups.get(r.l3.id).ys);
+          const midX = colX.l3 + colW.l3 + 17;
+          addPath(`M ${colX.l3 + colW.l3} ${pCy} L ${midX} ${pCy} L ${midX} ${r.y} L ${colX.l4} ${r.y}`);
         }
       });
 
       addNodeBox(colX.root, rootY, colW.root, TREE);
       l1Centers.forEach(({ cy, grp }) => addNodeBox(colX.l1, cy, colW.l1, grp.node));
       l2Groups.forEach((grp) => addNodeBox(colX.l2, avg(grp.ys), colW.l2, grp.node));
-      rows.forEach((r) => { if (r.l3) addNodeBox(colX.l3, r.y, colW.l3, r.l3); });
+      l3Groups.forEach((grp) => addNodeBox(colX.l3, avg(grp.ys), colW.l3, grp.node));
+      rows.forEach((r) => { if (r.l4) addNodeBox(colX.l4, r.y, colW.l4, r.l4); });
     }
 
-    const expanded = new Set(["root", "ch08", "ch10", "embeddings", "sfi"]);
+    const expanded = new Set(["root", "ch08", "ch10", "ch14", "ch14-src", "embeddings", "sfi"]);
 
     function renderTreeList() {
       const container = document.getElementById("tree-list");
@@ -1056,7 +1299,8 @@
       { stage: 6, name: "End-to-End Ingestion", category: "chapters", path: "chapter_10_ingestion/ingestion.py", tech: "pypdf + LangChain + MiniLM + ChromaDB", desc: "Splits PDF pages (500/50), embeds normalized vectors, and upserts to ChromaDB." },
       { stage: 7, name: "Semantic Retrieval", category: "chapters", path: "chapter_11_retrieval/retrieval.py", tech: "chromadb, sentence-transformers", desc: "Embeds a user query and retrieves the top 3 matching chunks and distances." },
       { stage: 8, name: "Prompting & RAG Generation", category: "chapters", path: "prompting/, llm_integration/, chapter_12_generation/generation.py", tech: "Ollama (llama3.2:1b)", desc: "Builds context-grounded prompts and generates answers via local Ollama chat." },
-      { stage: 9, name: "FastAPI RAG Serving", category: "chapters", path: "chapter_13_fastapi/main.py", tech: "FastAPI POST /ask + uvicorn", desc: "Serves the complete retrieval + Ollama generation flow over an HTTP POST /ask API." }
+      { stage: 9, name: "FastAPI RAG Serving", category: "chapters", path: "chapter_13_fastapi/main.py", tech: "FastAPI POST /ask + uvicorn", desc: "Serves the complete retrieval + Ollama (llama3.2) generation flow over an HTTP POST /ask API." },
+      { stage: 10, name: "Frontend UI (React + Vite)", category: "chapters", path: "chapter_14_frontend/src/App.tsx", tech: "React 19 + TypeScript + Vite 8", desc: "Frontend UI scaffold ready to connect to the FastAPI POST /ask endpoint (currently Vite starter template)." }
     ];
 
     function renderPipeline() {
