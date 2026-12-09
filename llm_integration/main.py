@@ -1,3 +1,4 @@
+# Standalone LLM chat test: sends a single prompt directly to local Ollama (no RAG, ChromaDB, or API).
 """Send a simple prompt to a local Ollama model and print the reply."""
 
 import os
@@ -11,8 +12,8 @@ from dotenv import load_dotenv
 env_path = Path(__file__).resolve().parent / ".env"
 load_dotenv(env_path)
 
-# 2. Choose the Ollama model (defaults to "llama3.2" if OLLAMA_MODEL is not set)
-model_name = os.getenv("OLLAMA_MODEL", "llama3.2")
+# 2. Choose the Ollama model (defaults to "llama3.2:1b" if OLLAMA_MODEL is not set)
+model_name = os.getenv("OLLAMA_MODEL", "llama3.2:1b")
 
 # 3. Define the user prompt to send to the local LLM
 prompt = "Explain Python in simple language."

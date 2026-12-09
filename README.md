@@ -17,6 +17,7 @@ Small, runnable examples covering the building blocks of retrieval augmented gen
 | `chapter_10_ingestion/` | PDF to chunks to persistent ChromaDB ingestion |
 | `chapter_11_retrieval/` | Query ChromaDB with embedded questions |
 | `chapter_12_generation/` | End-to-end RAG retrieval and answer generation with Ollama |
+| `chapter_13_fastapi/` | FastAPI web service exposing the `POST /ask` RAG endpoint |
 
 ## Setup
 
@@ -28,7 +29,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-The embedding examples download the `all-MiniLM-L6-v2` model the first time they run. The LLM and RAG generation examples use a local Ollama server with `llama3.2` (pull it with `ollama pull llama3.2`; you can optionally set `OLLAMA_MODEL` or `OLLAMA_HOST` in the environment or in `llm_integration/.env`).
+The embedding examples download the `all-MiniLM-L6-v2` model the first time they run. The LLM and RAG generation examples use a local Ollama server with `llama3.2:1b` (pull it with `ollama pull llama3.2:1b`; you can optionally set `OLLAMA_MODEL` or `OLLAMA_HOST` in the environment or in `llm_integration/.env`).
 
 ## Run examples
 
@@ -43,4 +44,5 @@ python embeddings/embedding.py
 python embeddings/similarity_demo.py
 python llm_integration/main.py
 python vector_database/vector_db.py
+uvicorn chapter_13_fastapi.main:app --reload
 ```

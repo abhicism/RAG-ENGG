@@ -1,4 +1,5 @@
 chromadb
+fastapi
 langchain-text-splitters
 ollama
 pypdf
@@ -6,3 +7,4 @@ python-dotenv
 scikit-learn
 sentence-transformers
 tiktoken
+uvicorn[standard]

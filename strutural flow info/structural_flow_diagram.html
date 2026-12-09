@@ -316,6 +316,7 @@
       <div class="btn-group" role="tablist">
         <button data-view="graph" class="btn view-btn active">Visual Tree Graph</button>
         <button data-view="explorer" class="btn view-btn">Expandable Tree + Inspector</button>
+        <button data-view="pipeline" class="btn view-btn">RAG Pipeline Flow</button>
       </div>
     </header>
 
@@ -332,7 +333,7 @@
       </div>
 
       <div class="svg-wrap">
-        <svg id="tree-svg" viewBox="0 0 920 820" xmlns="http://www.w3.org/2000/svg"></svg>
+        <svg id="tree-svg" viewBox="0 0 935 820" xmlns="http://www.w3.org/2000/svg"></svg>
       </div>
     </section>
 
@@ -355,6 +356,18 @@
       </div>
     </section>
 
+    <!-- VIEW 3: RAG PIPELINE FLOW -->
+    <section id="view-pipeline" class="card hidden">
+      <div class="legend">
+        <div class="legend-items">
+          <span class="legend-item"><span class="swatch" style="background: var(--chart-1)"></span> Foundational Building Blocks</span>
+          <span class="legend-item"><span class="swatch" style="background: var(--primary)"></span> Integrated Chapter Pipeline</span>
+        </div>
+        <span class="subtitle">9-Stage End-to-End RAG Progression (click any stage to inspect)</span>
+      </div>
+      <div id="pipeline-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;"></div>
+    </section>
+
     <!-- SHARED BOTTOM INSPECTOR -->
     <section id="graph-inspector" class="card">
       <div class="inspector-top">
@@ -362,7 +375,7 @@
           <span id="gi-badge" class="pill">Project Root</span>
           <span id="gi-path" class="mono-path">RAG ENG/</span>
         </div>
-        <span id="gi-tech" class="mono-muted">Python 3.10+ • 13 Folders</span>
+        <span id="gi-tech" class="mono-muted">Python 3.10+ • 14 Folders</span>
       </div>
       <p id="gi-desc" class="desc-text">Click any folder or file node in the structural diagram above to inspect its exact path, type, dependencies, and functionality.</p>
     </section>
@@ -376,7 +389,7 @@
       path: "RAG ENG/",
       category: "root",
       badge: "Project Root",
-      tech: "Python 3.10+ • 13 Folders",
+      tech: "Python 3.10+ • 14 Folders",
       desc: "Root workspace containing foundational RAG concept folders, an integrated chapter-by-chapter RAG pipeline, project dependencies, and architecture documentation.",
       children: [
         {
@@ -413,7 +426,7 @@
           category: "meta",
           badge: "Dependencies",
           tech: "pip",
-          desc: "Lists chromadb, langchain-text-splitters, ollama, pypdf, python-dotenv, scikit-learn, sentence-transformers, and tiktoken."
+          desc: "Lists chromadb, fastapi, langchain-text-splitters, ollama, pypdf, python-dotenv, scikit-learn, sentence-transformers, tiktoken, and uvicorn[standard]."
         },
         {
           id: "vscode",
@@ -598,7 +611,7 @@
               category: "blocks",
               badge: "Python Script",
               tech: "ollama.chat",
-              desc: "Loads .env, reads OLLAMA_MODEL (default 'llama3.2'), sends a prompt via ollama.chat, and prints the reply."
+              desc: "Loads .env, reads OLLAMA_MODEL (default 'llama3.2:1b'), sends a prompt via ollama.chat, and prints the reply."
             }
           ]
         },
@@ -687,7 +700,7 @@
               category: "data",
               badge: "Vector DB Subfolder",
               tech: "ChromaDB Persistence",
-              desc: "Generated on-disk ChromaDB store queried by Chapters 11 and 12 (git-ignored).",
+              desc: "Generated on-disk ChromaDB store queried by Chapters 11, 12, and 13 (git-ignored).",
               children: [
                 {
                   id: "ch10-sqlite",
@@ -705,7 +718,7 @@
                   category: "data",
                   badge: "HNSW Segment Dir",
                   tech: "ChromaDB Vector Index",
-                  desc: "Persisted HNSW cosine index segment files for collection 'rag_documents'."
+                  desc: "Persisted HNSW cosine index segment files (data_level0.bin, header.bin, length.bin, link_lists.bin) for collection 'rag_documents'."
                 }
               ]
             }
@@ -746,8 +759,28 @@
               path: "chapter_12_generation/generation.py",
               category: "chapters",
               badge: "Python Script",
-              tech: "RAG + Ollama (llama3.2)",
-              desc: "Retrieves top 3 chunks from chapter_10_ingestion/vector_store, constructs a context-only prompt, and prints llama3.2's answer."
+              tech: "RAG + Ollama (llama3.2:1b)",
+              desc: "Retrieves top 3 chunks from chapter_10_ingestion/vector_store, constructs a context-only prompt, and prints OLLAMA_MODEL (default llama3.2:1b) answer."
+            }
+          ]
+        },
+        {
+          id: "ch13",
+          name: "chapter_13_fastapi/",
+          path: "chapter_13_fastapi/",
+          category: "chapters",
+          badge: "Pipeline Stage 5",
+          tech: "fastapi, chromadb, sentence-transformers, ollama",
+          desc: "FastAPI web service exposing the end-to-end RAG pipeline over HTTP.",
+          children: [
+            {
+              id: "ch13-py",
+              name: "main.py",
+              path: "chapter_13_fastapi/main.py",
+              category: "chapters",
+              badge: "Python Script",
+              tech: "FastAPI POST /ask",
+              desc: "Initializes FastAPI ('RAG Assistant'), exposes POST /ask (QuestionRequest), embeds with all-MiniLM-L6-v2, queries top 3 chunks from chapter_10_ingestion/vector_store, and returns question, answer (Ollama llama3.2:1b), and retrieved_chunks."
             }
           ]
         },
@@ -776,7 +809,7 @@
               category: "meta",
               badge: "JSON Spec",
               tech: "JSON",
-              desc: "Structured JSON representation of the 8 pipeline stages, folders, and files."
+              desc: "Structured JSON representation of the 9 pipeline stages, folders, and files."
             },
             {
               id: "sfi-html",
@@ -854,10 +887,10 @@
       const rowH = 28;
       const startY = 20;
       const totalH = startY + rows.length * rowH + 16;
-      svg.setAttribute("viewBox", `0 0 920 ${totalH}`);
+      svg.setAttribute("viewBox", `0 0 935 ${totalH}`);
 
-      const colX = { root: 14, l1: 168, l2: 438, l3: 685 };
-      const colW = { root: 110, l1: 222, l2: 208, l3: 215 };
+      const colX = { root: 14, l1: 168, l2: 438, l3: 700 };
+      const colW = { root: 110, l1: 222, l2: 224, l3: 220 };
       const boxH = 22;
 
       rows.forEach((r, idx) => { r.y = startY + idx * rowH + boxH / 2; });
@@ -1014,23 +1047,65 @@
       renderTreeList();
     });
 
+    const PIPELINE = [
+      { stage: 1, name: "Document Loading", category: "chapters", path: "chapter_08_document_loading/load_pdf.py", tech: "pypdf.PdfReader", desc: "Extracts raw text page-by-page from documents/fastapi_tutorial.pdf." },
+      { stage: 2, name: "Text Chunking", category: "blocks", path: "text_processing/chunk.py, chunking/chunking.py", tech: "stdlib, langchain-text-splitters", desc: "Splits text into overlapping chunks via word windows or RecursiveCharacterTextSplitter." },
+      { stage: 3, name: "Tokenization", category: "blocks", path: "tokenization/token_counter.py", tech: "tiktoken (cl100k_base)", desc: "Encodes text into LLM token IDs and reports token counts." },
+      { stage: 4, name: "Embeddings & Similarity", category: "blocks", path: "embeddings/embedding.py, similarity_demo.py", tech: "all-MiniLM-L6-v2, cosine_similarity", desc: "Generates 384-D dense sentence vectors and compares semantic similarity." },
+      { stage: 5, name: "Vector DB Persistence", category: "blocks", path: "vector_database/vector_db.py", tech: "chromadb.PersistentClient", desc: "Persists sample documents in a local ChromaDB collection ('rag_documents')." },
+      { stage: 6, name: "End-to-End Ingestion", category: "chapters", path: "chapter_10_ingestion/ingestion.py", tech: "pypdf + LangChain + MiniLM + ChromaDB", desc: "Splits PDF pages (500/50), embeds normalized vectors, and upserts to ChromaDB." },
+      { stage: 7, name: "Semantic Retrieval", category: "chapters", path: "chapter_11_retrieval/retrieval.py", tech: "chromadb, sentence-transformers", desc: "Embeds a user query and retrieves the top 3 matching chunks and distances." },
+      { stage: 8, name: "Prompting & RAG Generation", category: "chapters", path: "prompting/, llm_integration/, chapter_12_generation/generation.py", tech: "Ollama (llama3.2:1b)", desc: "Builds context-grounded prompts and generates answers via local Ollama chat." },
+      { stage: 9, name: "FastAPI RAG Serving", category: "chapters", path: "chapter_13_fastapi/main.py", tech: "FastAPI POST /ask + uvicorn", desc: "Serves the complete retrieval + Ollama generation flow over an HTTP POST /ask API." }
+    ];
+
+    function renderPipeline() {
+      const grid = document.getElementById("pipeline-grid");
+      grid.innerHTML = "";
+      PIPELINE.forEach((step) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.style.cursor = "pointer";
+        card.style.borderLeft = `4px solid ${CAT_COLOR[step.category]}`;
+        card.innerHTML = `
+          <div class="inspector-top" style="margin-bottom: 6px;">
+            <span class="pill">Stage ${step.stage}</span>
+            <span class="mono-muted">${step.tech}</span>
+          </div>
+          <div class="mono-path" style="margin-bottom: 4px;">${step.name}</div>
+          <div class="mono-muted" style="margin-bottom: 6px;">${step.path}</div>
+          <p class="desc-text">${step.desc}</p>
+        `;
+        card.addEventListener("click", () => {
+          giBadge.textContent = `Pipeline Stage ${step.stage}`;
+          giPath.textContent = step.path;
+          giTech.textContent = step.tech;
+          giDesc.textContent = step.desc;
+        });
+        grid.appendChild(card);
+      });
+    }
+
     const viewBtns = document.querySelectorAll(".view-btn");
     const viewGraph = document.getElementById("view-graph");
     const viewExplorer = document.getElementById("view-explorer");
+    const viewPipeline = document.getElementById("view-pipeline");
     const graphInspector = document.getElementById("graph-inspector");
 
     viewBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const isGraph = btn.dataset.view === "graph";
-        viewGraph.classList.toggle("hidden", !isGraph);
-        graphInspector.classList.toggle("hidden", !isGraph);
-        viewExplorer.classList.toggle("hidden", isGraph);
+        const v = btn.dataset.view;
+        viewGraph.classList.toggle("hidden", v !== "graph");
+        viewExplorer.classList.toggle("hidden", v !== "explorer");
+        viewPipeline.classList.toggle("hidden", v !== "pipeline");
+        graphInspector.classList.toggle("hidden", v === "explorer");
         viewBtns.forEach((b) => b.classList.toggle("active", b === btn));
       });
     });
 
     buildSvgTree();
     renderTreeList();
+    renderPipeline();
     selectNode(TREE);
   </script>
 </body>

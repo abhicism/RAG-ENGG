@@ -32,7 +32,7 @@ RAG ENG/
 │       └── fastapi_tutorial.pdf        # Sample FastAPI PDF read by load_pdf.py
 ├── llm_integration/                    # Local Ollama LLM integration
 │   ├── .env                            # Optional local environment variables (e.g., OLLAMA_MODEL)
-│   └── main.py                         # Calls local Ollama chat (llama3.2) and prints output
+│   └── main.py                         # Calls local Ollama chat (llama3.2:1b) and prints output
 ├── chapter_10_ingestion/               # End-to-end PDF-to-ChromaDB ingestion pipeline
 │   ├── ingestion.py                    # Loads PDF, chunks text, embeds, and upserts into ChromaDB
 │   ├── documents/                      # Sample input documents for chapter 10
@@ -42,6 +42,8 @@ RAG ENG/
 │   └── retrieval.py                    # Embeds a query and retrieves top-k chunks from ChromaDB
 ├── chapter_12_generation/              # End-to-end RAG retrieval + Ollama generation
 │   └── generation.py                   # Retrieves context from ChromaDB and generates an answer via Ollama
+├── chapter_13_fastapi/                 # FastAPI RAG web service
+│   └── main.py                         # Exposes POST /ask endpoint combining ChromaDB retrieval + Ollama
 └── strutural flow info/                # Repository structure & flow documentation
     ├── structural_flow_diagram.html    # Interactive HTML/SVG structural tree diagram & node inspector
     ├── structural_flow_info.md         # Markdown structure tree, Mermaid pipeline, and file tables
@@ -62,7 +64,8 @@ flowchart LR
     D --> E["5. Vector Storage<br/>vector_database/vector_db.py<br/>(chromadb.PersistentClient)"]
     A --> F["6. Integrated Ingestion<br/>chapter_10_ingestion/ingestion.py<br/>PDF -> Chunks -> Embeddings -> ChromaDB"]
     F --> G["7. Retrieval<br/>chapter_11_retrieval/retrieval.py<br/>Query Embedding -> Top-K Chunks"]
-    G --> H["8. RAG Generation<br/>chapter_12_generation/generation.py<br/>prompting/prompt.py & llm_integration/main.py<br/>(Ollama llama3.2)"]
+    G --> H["8. RAG Generation<br/>chapter_12_generation/generation.py<br/>prompting/prompt.py & llm_integration/main.py<br/>(Ollama llama3.2:1b)"]
+    H --> I["9. FastAPI RAG Service<br/>chapter_13_fastapi/main.py<br/>(FastAPI POST /ask -> ChromaDB + Ollama)"]
 ```
 
 ---
@@ -75,7 +78,7 @@ flowchart LR
 | `AGENTS.md` | Workspace rules | Enforces automatic updates to `strutural flow info/` files whenever folders or files are added or changed. |
 | `.gitignore` | Git ignore rules | Ignores `__pycache__/`, `*.py[cod]`, `.venv/`, `venv/`, `.env`, `vector_store/`, `**/vector_store/`, `.DS_Store`, `Thumbs.db`. |
 | `README.md` | Project documentation | Summarizes the project layout, Python 3.10+ virtual environment setup, `pip install -r requirements.txt`, Ollama setup, and example run commands. |
-| `requirements.txt` | Python dependencies | Lists `chromadb`, `langchain-text-splitters`, `ollama`, `pypdf`, `python-dotenv`, `scikit-learn`, `sentence-transformers`, and `tiktoken`. |
+| `requirements.txt` | Python dependencies | Lists `chromadb`, `fastapi`, `langchain-text-splitters`, `ollama`, `pypdf`, `python-dotenv`, `scikit-learn`, `sentence-transformers`, `tiktoken`, and `uvicorn[standard]`. |
 
 ### `.vscode/` — Workspace Configuration
 | File | Purpose | Key Details |
@@ -124,13 +127,14 @@ flowchart LR
 | File | Purpose | Key Details |
 | --- | --- | --- |
 | `llm_integration/.env` | Environment variables | Optional local overrides (such as `OLLAMA_MODEL`, ignored by Git). |
-| `llm_integration/main.py` | Ollama chat client | Loads `llm_integration/.env` via `load_dotenv`, reads `OLLAMA_MODEL` (default `"llama3.2"`), calls `ollama.chat(...)` with `"Explain Python in simple language."`, and prints `response["message"]["content"]`. |
+| `llm_integration/main.py` | Ollama chat client | Loads `llm_integration/.env` via `load_dotenv`, reads `OLLAMA_MODEL` (default `"llama3.2:1b"`), calls `ollama.chat(...)` with `"Explain Python in simple language."`, and prints `response["message"]["content"]`. |
 
 ### `chapter_10_ingestion/` — End-to-End Ingestion Pipeline
 | File | Purpose | Key Details |
 | --- | --- | --- |
 | `chapter_10_ingestion/ingestion.py` | Full ingestion pipeline | 1. Resolves `PDF_PATH` (`documents/fastapi_tutorial.pdf`) and `DB_PATH` (`vector_store`).<br>2. Loads `SentenceTransformer("all-MiniLM-L6-v2")` and `RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)`.<br>3. Extracts text page-by-page with `PdfReader`, splits each page into chunks, and builds metadata (`source`, `page`, `chunk`).<br>4. Encodes chunks with `normalize_embeddings=True`.<br>5. Upserts IDs (`<stem>-page-<page>-chunk-<chunk>`), documents, embeddings, and metadata into ChromaDB collection `"rag_documents"` (`hnsw:space="cosine"`), printing chunk and vector counts. |
 | `chapter_10_ingestion/documents/fastapi_tutorial.pdf` | Sample source PDF | Input document ingested into `chapter_10_ingestion/vector_store`. |
+| `chapter_10_ingestion/vector_store/` | Persisted ChromaDB store | Generated on-disk vector store (`chroma.sqlite3` and HNSW index files) queried by Chapters 11, 12, and 13 (git-ignored). |
 
 ### `chapter_11_retrieval/` — Semantic Retrieval
 | File | Purpose | Key Details |
@@ -140,11 +144,16 @@ flowchart LR
 ### `chapter_12_generation/` — End-to-End RAG Generation
 | File | Purpose | Key Details |
 | --- | --- | --- |
-| `chapter_12_generation/generation.py` | Full RAG answer generator | Connects to `chapter_10_ingestion/vector_store`, embeds the user question, retrieves top 3 chunks from ChromaDB, builds a context-grounded prompt, calls `ollama.chat(model="llama3.2", ...)`, and prints the generated RAG answer. |
+| `chapter_12_generation/generation.py` | Full RAG answer generator | Connects to `chapter_10_ingestion/vector_store`, embeds the user question, retrieves top 3 chunks from ChromaDB, builds a context-grounded prompt, calls `ollama.chat(model=os.getenv("OLLAMA_MODEL", "llama3.2:1b"), ...)`, and prints the generated RAG answer. |
+
+### `chapter_13_fastapi/` — FastAPI RAG API Server
+| File | Purpose | Key Details |
+| --- | --- | --- |
+| `chapter_13_fastapi/main.py` | FastAPI RAG service | Initializes `FastAPI(title="RAG Assistant")`, loads `all-MiniLM-L6-v2` and `chapter_10_ingestion/vector_store`, and exposes `POST /ask` (`QuestionRequest`) to retrieve top 3 chunks, query Ollama (`OLLAMA_MODEL`, default `"llama3.2:1b"`), and return `question`, `answer`, and `retrieved_chunks`. |
 
 ### `strutural flow info/` — Architecture & Structural Documentation
 | File | Purpose | Key Details |
 | --- | --- | --- |
 | `strutural flow info/structural_flow_diagram.html` | Interactive structural diagram | Self-contained HTML/SVG hierarchy tree and expandable folder/file inspector. |
 | `strutural flow info/structural_flow_info.md` | Markdown flow guide | Directory tree, Mermaid pipeline diagram, and folder/file functionality tables. |
-| `strutural flow info/structural_flow_info.json` | JSON specification | Machine-readable catalog of the 8 pipeline stages, folders, and files. |
+| `strutural flow info/structural_flow_info.json` | JSON specification | Machine-readable catalog of the 9 pipeline stages, folders, and files. |

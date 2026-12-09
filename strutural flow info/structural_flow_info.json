@@ -79,7 +79,15 @@
         "chapter_12_generation/generation.py"
       ],
       "libraries": ["stdlib", "python-dotenv", "ollama", "chromadb", "sentence-transformers"],
-      "description": "Formats structured prompt templates, queries ChromaDB for context, and invokes local Ollama (llama3.2) via ollama.chat."
+      "description": "Formats structured prompt templates, queries ChromaDB for context, and invokes local Ollama (llama3.2:1b) via ollama.chat."
+    },
+    {
+      "stage": 9,
+      "name": "FastAPI RAG Serving",
+      "folder": "chapter_13_fastapi",
+      "entry_point": "chapter_13_fastapi/main.py",
+      "libraries": ["fastapi", "pydantic", "chromadb", "sentence-transformers", "ollama", "uvicorn"],
+      "description": "Exposes a POST /ask HTTP endpoint that embeds the user question, retrieves top 3 matching chunks from ChromaDB, and returns an Ollama-generated RAG answer."
     }
   ],
   "folders": [
@@ -105,7 +113,7 @@
         {
           "path": "requirements.txt",
           "type": "dependencies",
-          "functionality": "Lists required Python packages: chromadb, langchain-text-splitters, ollama, pypdf, python-dotenv, scikit-learn, sentence-transformers, tiktoken."
+          "functionality": "Lists required Python packages: chromadb, fastapi, langchain-text-splitters, ollama, pypdf, python-dotenv, scikit-learn, sentence-transformers, tiktoken, uvicorn[standard]."
         }
       ]
     },
@@ -224,7 +232,7 @@
         {
           "path": "llm_integration/main.py",
           "type": "python_script",
-          "functionality": "Loads llm_integration/.env, reads OLLAMA_MODEL (default 'llama3.2'), calls ollama.chat with 'Explain Python in simple language.', and prints response['message']['content']."
+          "functionality": "Loads llm_integration/.env, reads OLLAMA_MODEL (default 'llama3.2:1b'), calls ollama.chat with 'Explain Python in simple language.', and prints response['message']['content']."
         }
       ]
     },
@@ -241,6 +249,11 @@
           "path": "chapter_10_ingestion/documents/fastapi_tutorial.pdf",
           "type": "data_pdf",
           "functionality": "Sample PDF document ingested by ingestion.py."
+        },
+        {
+          "path": "chapter_10_ingestion/vector_store/",
+          "type": "vector_store",
+          "functionality": "Generated on-disk ChromaDB store (chroma.sqlite3 and HNSW index segment files) queried by Chapters 11, 12, and 13 (git-ignored)."
         }
       ]
     },
@@ -262,7 +275,18 @@
         {
           "path": "chapter_12_generation/generation.py",
           "type": "python_script",
-          "functionality": "Retrieves top 3 chunks from chapter_10_ingestion/vector_store, constructs a context-grounded prompt, calls ollama.chat(model='llama3.2', ...), and prints the RAG answer."
+          "functionality": "Retrieves top 3 chunks from chapter_10_ingestion/vector_store, constructs a context-grounded prompt, calls ollama.chat(model=os.getenv('OLLAMA_MODEL', 'llama3.2:1b'), ...), and prints the RAG answer."
+        }
+      ]
+    },
+    {
+      "name": "chapter_13_fastapi",
+      "role": "FastAPI HTTP server exposing the RAG pipeline",
+      "files": [
+        {
+          "path": "chapter_13_fastapi/main.py",
+          "type": "python_script",
+          "functionality": "Initializes FastAPI(title='RAG Assistant'), loads SentenceTransformer('all-MiniLM-L6-v2') and chapter_10_ingestion/vector_store, and defines POST /ask to retrieve top 3 chunks, call Ollama (default 'llama3.2:1b'), and return question, answer, and retrieved_chunks."
         }
       ]
     },
