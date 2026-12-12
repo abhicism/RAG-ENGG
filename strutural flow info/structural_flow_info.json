@@ -95,7 +95,15 @@
       "folder": "chapter_14_frontend",
       "entry_point": "chapter_14_frontend/src/App.tsx",
       "libraries": ["react", "react-dom", "vite", "typescript", "oxlint"],
-      "description": "React 19 + TypeScript + Vite 8 frontend scaffold ready to connect to the FastAPI POST /ask endpoint (currently contains the Vite starter UI)."
+      "description": "React 19 + TypeScript + Vite 8 frontend UI connecting to the FastAPI POST /ask endpoint."
+    },
+    {
+      "stage": 11,
+      "name": "Production FastAPI Architecture",
+      "folder": "chapter_15_production",
+      "entry_point": "chapter_15_production/app/main.py",
+      "libraries": ["fastapi", "pydantic", "chromadb", "sentence-transformers", "ollama", "python-dotenv", "uvicorn"],
+      "description": "Modular production layout separating FastAPI routes, Pydantic schemas, environment config, ChromaDB access, and embedding/retrieval/generation services."
     }
   ],
   "folders": [
@@ -122,6 +130,17 @@
           "path": "requirements.txt",
           "type": "dependencies",
           "functionality": "Lists required Python packages: chromadb, fastapi, langchain-text-splitters, ollama, pypdf, python-dotenv, scikit-learn, sentence-transformers, tiktoken, uvicorn[standard]."
+        }
+      ]
+    },
+    {
+      "name": ".agents",
+      "role": "Antigravity workspace lifecycle hooks",
+      "files": [
+        {
+          "path": ".agents/hooks.json",
+          "type": "config",
+          "functionality": "Configures a Stop hook running scripts/auto_commit_push.py --hook when an agent turn completes."
         }
       ]
     },
@@ -396,6 +415,68 @@
           "path": "chapter_14_frontend/src/assets/vite.svg",
           "type": "asset_svg",
           "functionality": "Vite logo SVG asset imported in App.tsx."
+        }
+      ]
+    },
+    {
+      "name": "chapter_15_production",
+      "role": "Modular production-structured FastAPI RAG backend",
+      "files": [
+        {
+          "path": "chapter_15_production/requirements.txt",
+          "type": "dependencies",
+          "functionality": "Lists production service dependencies: chromadb, fastapi, ollama, pydantic, python-dotenv, sentence-transformers, uvicorn[standard]."
+        },
+        {
+          "path": "chapter_15_production/app/main.py",
+          "type": "python_script",
+          "functionality": "FastAPI app factory (create_app), lifespan warm-up, CORSMiddleware setup, and API router registration."
+        },
+        {
+          "path": "chapter_15_production/app/api/routes.py",
+          "type": "python_script",
+          "functionality": "Defines GET /health and POST /ask endpoints orchestrating retrieval and generation services."
+        },
+        {
+          "path": "chapter_15_production/app/core/config.py",
+          "type": "python_script",
+          "functionality": "Loads .env configuration into a cached Settings model via get_settings()."
+        },
+        {
+          "path": "chapter_15_production/app/database/chroma.py",
+          "type": "python_script",
+          "functionality": "Provides cached chromadb.PersistentClient and get_collection() access."
+        },
+        {
+          "path": "chapter_15_production/app/schemas/request.py",
+          "type": "python_script",
+          "functionality": "Defines Pydantic schemas: QuestionRequest, AskResponse, and HealthResponse."
+        },
+        {
+          "path": "chapter_15_production/app/services/embedding_service.py",
+          "type": "python_script",
+          "functionality": "Caches SentenceTransformer model and embeds query strings with normalized vectors."
+        },
+        {
+          "path": "chapter_15_production/app/services/retrieval_service.py",
+          "type": "python_script",
+          "functionality": "Queries ChromaDB for the top-k matching document chunks using embed_query()."
+        },
+        {
+          "path": "chapter_15_production/app/services/generation_service.py",
+          "type": "python_script",
+          "functionality": "Constructs context-grounded RAG prompts and calls Ollama chat API."
+        }
+      ]
+    },
+    {
+      "name": "scripts",
+      "role": "Repository automation scripts",
+      "files": [
+        {
+          "path": "scripts/auto_commit_push.py",
+          "type": "python_script",
+          "functionality": "Zero-cost deterministic commit-message generator and git push helper supporting Antigravity Stop hook (--hook) and CLI usage (--dry-run)."
         }
       ]
     },

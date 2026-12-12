@@ -1,0 +1,7 @@
+chromadb
+fastapi
+ollama
+pydantic
+python-dotenv
+sentence-transformers
+uvicorn[standard]

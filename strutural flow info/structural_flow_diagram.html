@@ -429,6 +429,26 @@
           desc: "Lists chromadb, fastapi, langchain-text-splitters, ollama, pypdf, python-dotenv, scikit-learn, sentence-transformers, tiktoken, and uvicorn[standard]."
         },
         {
+          id: "agents-hooks",
+          name: ".agents/",
+          path: ".agents/",
+          category: "meta",
+          badge: "Hooks Config",
+          tech: "Antigravity Hooks",
+          desc: "Workspace lifecycle hooks for Antigravity.",
+          children: [
+            {
+              id: "agents-hooks-json",
+              name: "hooks.json",
+              path: ".agents/hooks.json",
+              category: "meta",
+              badge: "Hook Spec",
+              tech: "JSON",
+              desc: "Runs scripts/auto_commit_push.py --hook on the Stop lifecycle event."
+            }
+          ]
+        },
+        {
           id: "vscode",
           name: ".vscode/",
           path: ".vscode/",
@@ -1000,6 +1020,184 @@
           ]
         },
         {
+          id: "ch15",
+          name: "chapter_15_production/",
+          path: "chapter_15_production/",
+          category: "chapters",
+          badge: "Pipeline Stage 7",
+          tech: "FastAPI, Pydantic, ChromaDB, SentenceTransformers, Ollama",
+          desc: "Modular production-structured FastAPI RAG backend separating routes, config, schemas, database access, and services.",
+          children: [
+            {
+              id: "ch15-req",
+              name: "requirements.txt",
+              path: "chapter_15_production/requirements.txt",
+              category: "meta",
+              badge: "Dependencies",
+              tech: "pip",
+              desc: "Production service Python dependencies."
+            },
+            {
+              id: "ch15-app",
+              name: "app/",
+              path: "chapter_15_production/app/",
+              category: "chapters",
+              badge: "App Package",
+              tech: "Python",
+              desc: "Core FastAPI application package.",
+              children: [
+                {
+                  id: "ch15-main",
+                  name: "main.py",
+                  path: "chapter_15_production/app/main.py",
+                  category: "chapters",
+                  badge: "ASGI Entrypoint",
+                  tech: "FastAPI",
+                  desc: "Defines create_app(), lifespan warm-up, CORSMiddleware, and registers API routes."
+                },
+                {
+                  id: "ch15-api",
+                  name: "api/",
+                  path: "chapter_15_production/app/api/",
+                  category: "chapters",
+                  badge: "API Layer",
+                  tech: "APIRouter",
+                  desc: "HTTP endpoint definitions.",
+                  children: [
+                    {
+                      id: "ch15-routes",
+                      name: "routes.py",
+                      path: "chapter_15_production/app/api/routes.py",
+                      category: "chapters",
+                      badge: "Routes",
+                      tech: "FastAPI APIRouter",
+                      desc: "Implements GET /health and POST /ask endpoints."
+                    }
+                  ]
+                },
+                {
+                  id: "ch15-core",
+                  name: "core/",
+                  path: "chapter_15_production/app/core/",
+                  category: "chapters",
+                  badge: "Config",
+                  tech: "Pydantic + dotenv",
+                  desc: "Application configuration module.",
+                  children: [
+                    {
+                      id: "ch15-config",
+                      name: "config.py",
+                      path: "chapter_15_production/app/core/config.py",
+                      category: "chapters",
+                      badge: "Settings",
+                      tech: "BaseModel + lru_cache",
+                      desc: "Loads .env settings for ChromaDB, embeddings, Ollama, and CORS."
+                    }
+                  ]
+                },
+                {
+                  id: "ch15-services",
+                  name: "services/",
+                  path: "chapter_15_production/app/services/",
+                  category: "chapters",
+                  badge: "Services",
+                  tech: "Python",
+                  desc: "Embedding, retrieval, and LLM generation services.",
+                  children: [
+                    {
+                      id: "ch15-emb",
+                      name: "embedding_service.py",
+                      path: "chapter_15_production/app/services/embedding_service.py",
+                      category: "chapters",
+                      badge: "Service",
+                      tech: "SentenceTransformer",
+                      desc: "Caches all-MiniLM-L6-v2 and encodes normalized query embeddings."
+                    },
+                    {
+                      id: "ch15-ret",
+                      name: "retrieval_service.py",
+                      path: "chapter_15_production/app/services/retrieval_service.py",
+                      category: "chapters",
+                      badge: "Service",
+                      tech: "ChromaDB",
+                      desc: "Queries ChromaDB for top-k matching document chunks."
+                    },
+                    {
+                      id: "ch15-gen",
+                      name: "generation_service.py",
+                      path: "chapter_15_production/app/services/generation_service.py",
+                      category: "chapters",
+                      badge: "Service",
+                      tech: "Ollama",
+                      desc: "Builds grounded RAG prompts and generates answers via Ollama."
+                    }
+                  ]
+                },
+                {
+                  id: "ch15-db",
+                  name: "database/",
+                  path: "chapter_15_production/app/database/",
+                  category: "chapters",
+                  badge: "Database",
+                  tech: "ChromaDB",
+                  desc: "Vector database client and collection access.",
+                  children: [
+                    {
+                      id: "ch15-chroma",
+                      name: "chroma.py",
+                      path: "chapter_15_production/app/database/chroma.py",
+                      category: "chapters",
+                      badge: "DB Client",
+                      tech: "chromadb.PersistentClient",
+                      desc: "Provides cached PersistentClient and get_collection()."
+                    }
+                  ]
+                },
+                {
+                  id: "ch15-schemas",
+                  name: "schemas/",
+                  path: "chapter_15_production/app/schemas/",
+                  category: "chapters",
+                  badge: "Schemas",
+                  tech: "Pydantic",
+                  desc: "Request and response validation models.",
+                  children: [
+                    {
+                      id: "ch15-req-schema",
+                      name: "request.py",
+                      path: "chapter_15_production/app/schemas/request.py",
+                      category: "chapters",
+                      badge: "Models",
+                      tech: "pydantic.BaseModel",
+                      desc: "Defines QuestionRequest, AskResponse, and HealthResponse."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "scripts",
+          name: "scripts/",
+          path: "scripts/",
+          category: "meta",
+          badge: "Automation",
+          tech: "Python",
+          desc: "Local automation scripts.",
+          children: [
+            {
+              id: "scripts-auto-push",
+              name: "auto_commit_push.py",
+              path: "scripts/auto_commit_push.py",
+              category: "meta",
+              badge: "Python Script",
+              tech: "git + stdlib",
+              desc: "Zero-cost deterministic conventional commit generator and git push helper (--hook / --dry-run)."
+            }
+          ]
+        },
+        {
           id: "sfi",
           name: "strutural flow info/",
           path: "strutural flow info/",
@@ -1300,7 +1498,8 @@
       { stage: 7, name: "Semantic Retrieval", category: "chapters", path: "chapter_11_retrieval/retrieval.py", tech: "chromadb, sentence-transformers", desc: "Embeds a user query and retrieves the top 3 matching chunks and distances." },
       { stage: 8, name: "Prompting & RAG Generation", category: "chapters", path: "prompting/, llm_integration/, chapter_12_generation/generation.py", tech: "Ollama (llama3.2:1b)", desc: "Builds context-grounded prompts and generates answers via local Ollama chat." },
       { stage: 9, name: "FastAPI RAG Serving", category: "chapters", path: "chapter_13_fastapi/main.py", tech: "FastAPI POST /ask + uvicorn", desc: "Serves the complete retrieval + Ollama (llama3.2) generation flow over an HTTP POST /ask API." },
-      { stage: 10, name: "Frontend UI (React + Vite)", category: "chapters", path: "chapter_14_frontend/src/App.tsx", tech: "React 19 + TypeScript + Vite 8", desc: "Frontend UI scaffold ready to connect to the FastAPI POST /ask endpoint (currently Vite starter template)." }
+      { stage: 10, name: "Frontend UI (React + Vite)", category: "chapters", path: "chapter_14_frontend/src/App.tsx", tech: "React 19 + TypeScript + Vite 8", desc: "React + TypeScript + Vite frontend UI connected to the FastAPI POST /ask endpoint." },
+      { stage: 11, name: "Production FastAPI Architecture", category: "chapters", path: "chapter_15_production/app/main.py", tech: "Modular FastAPI + Services + Config", desc: "Production-structured FastAPI RAG backend with separated config, schemas, ChromaDB layer, services, and API routes." }
     ];
 
     function renderPipeline() {

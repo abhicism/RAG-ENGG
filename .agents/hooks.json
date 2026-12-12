@@ -1,0 +1,11 @@
+{
+  "auto-commit-push": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "..\\.venv\\Scripts\\python.exe ..\\scripts\\auto_commit_push.py --hook",
+        "timeout": 60
+      }
+    ]
+  }
+}

@@ -10,8 +10,10 @@ RAG ENG/
 ├── .gitignore                          # Excludes caches, .venv, .env, vector_store/, and OS files
 ├── README.md                           # Project layout, venv setup, and run commands
 ├── requirements.txt                    # Python package dependencies (chromadb, pypdf, ollama, etc.)
+├── .agents/                            # Antigravity workspace hooks
+│   └── hooks.json                      # Stop lifecycle hook running zero-cost auto-commit & push
 ├── .vscode/                            # VS Code workspace settings
-│   └── settings.json                   # Suppresses Git ignore limit warnings
+│   └── settings.json                   # Configures Python .venv interpreter and Git ignore limit warnings
 ├── text_processing/                    # Basic word-based text chunking
 │   └── chunk.py                        # Splits text by words with fixed chunk size and overlap
 ├── chunking/                           # Recursive character splitting with LangChain
@@ -67,6 +69,24 @@ RAG ENG/
 │           ├── hero.png                # Starter hero graphic
 │           ├── react.svg               # React logo SVG
 │           └── vite.svg                # Vite logo SVG
+├── chapter_15_production/              # Modular production-structured FastAPI RAG service
+│   ├── requirements.txt                # Production backend package dependencies
+│   └── app/                            # Application package
+│       ├── main.py                     # FastAPI app factory, CORS, lifespan, router registration
+│       ├── api/                        # HTTP route handlers
+│       │   └── routes.py               # Defines GET /health and POST /ask endpoints
+│       ├── core/                       # Configuration management
+│       │   └── config.py               # Environment-backed Settings & cached get_settings()
+│       ├── database/                   # Vector store persistence layer
+│       │   └── chroma.py               # Cached ChromaDB PersistentClient & collection lookup
+│       ├── schemas/                    # Pydantic request/response models
+│       │   └── request.py              # QuestionRequest, AskResponse, and HealthResponse schemas
+│       └── services/                   # Business logic services
+│           ├── embedding_service.py    # Cached SentenceTransformer query embedding helper
+│           ├── retrieval_service.py    # Embeds query and retrieves top-k chunks from ChromaDB
+│           └── generation_service.py   # Builds grounded prompt and calls Ollama chat API
+├── scripts/                            # Automation utility scripts
+│   └── auto_commit_push.py             # Generates conventional commit message from git diff and pushes
 └── strutural flow info/                # Repository structure & flow documentation
     ├── RAG_ENG_Project_Structure_and_Code.pdf  # Offline PDF with full project structure, diagram, and source code
     ├── structural_flow_diagram.html    # Interactive HTML/SVG structural tree diagram & node inspector
@@ -90,7 +110,8 @@ flowchart LR
     F --> G["7. Retrieval<br/>chapter_11_retrieval/retrieval.py<br/>Query Embedding -> Top-K Chunks"]
     G --> H["8. RAG Generation<br/>chapter_12_generation/generation.py<br/>prompting/prompt.py & llm_integration/main.py<br/>(Ollama llama3.2:1b)"]
     H --> I["9. FastAPI RAG Service<br/>chapter_13_fastapi/main.py<br/>(FastAPI POST /ask -> ChromaDB + Ollama)"]
-    I --> J["10. Frontend UI Scaffold<br/>chapter_14_frontend/src/App.tsx<br/>(React 19 + TypeScript + Vite 8)"]
+    I --> J["10. Frontend UI<br/>chapter_14_frontend/src/App.tsx<br/>(React 19 + TypeScript + Vite 8)"]
+    I --> K["11. Production FastAPI Architecture<br/>chapter_15_production/app/main.py<br/>(Modular Config, Schemas, DB, Services & Routes)"]
 ```
 
 ---
@@ -198,6 +219,29 @@ flowchart LR
 | `chapter_14_frontend/src/assets/hero.png` | Hero image asset | Starter PNG asset imported by `App.tsx`. |
 | `chapter_14_frontend/src/assets/react.svg` | React logo asset | React SVG logo imported by `App.tsx`. |
 | `chapter_14_frontend/src/assets/vite.svg` | Vite logo asset | Vite SVG logo imported by `App.tsx`. |
+
+### `chapter_15_production/` — Modular Production FastAPI RAG Service
+| File | Purpose | Key Details |
+| --- | --- | --- |
+| `chapter_15_production/requirements.txt` | Service dependencies | Lists `chromadb`, `fastapi`, `ollama`, `pydantic`, `python-dotenv`, `sentence-transformers`, and `uvicorn[standard]`. |
+| `chapter_15_production/app/main.py` | App factory & ASGI entry | Defines `lifespan` model/DB warm-up, `create_app()` with `CORSMiddleware`, registers API routes, and exposes `app`. |
+| `chapter_15_production/app/api/routes.py` | HTTP API routes | Exposes `GET /health` (`HealthResponse`) and `POST /ask` (`QuestionRequest` -> `AskResponse`) with input validation and error handling. |
+| `chapter_15_production/app/core/config.py` | Configuration module | Loads `.env` settings into `Settings` (Chroma path, collection, embedding model, Ollama model/host, `top_k`, CORS origins) via `get_settings()`. |
+| `chapter_15_production/app/database/chroma.py` | ChromaDB access layer | Caches `chromadb.PersistentClient` (`get_chroma_client()`) and resolves the configured collection via `get_collection()`. |
+| `chapter_15_production/app/schemas/request.py` | Pydantic schemas | Defines `QuestionRequest`, `AskResponse`, and `HealthResponse`. |
+| `chapter_15_production/app/services/embedding_service.py` | Embedding service | Caches `SentenceTransformer` (`get_embedding_model()`) and provides `embed_query(text)` with `normalize_embeddings=True`. |
+| `chapter_15_production/app/services/retrieval_service.py` | Retrieval service | Implements `retrieve_chunks(question, top_k)` to embed queries and fetch top-k matching chunks from ChromaDB. |
+| `chapter_15_production/app/services/generation_service.py` | Generation service | Implements `build_rag_prompt(question, chunks)` and `generate_answer(question, chunks)` using `ollama.chat` / `ollama.Client`. |
+
+### `.agents/` — Antigravity Lifecycle Hooks
+| File | Purpose | Key Details |
+| --- | --- | --- |
+| `.agents/hooks.json` | Lifecycle hook config | Registers a `Stop` hook running `scripts/auto_commit_push.py --hook` after agent turns complete (`NO_TOOL_CALL`). |
+
+### `scripts/` — Automation Utilities
+| File | Purpose | Key Details |
+| --- | --- | --- |
+| `scripts/auto_commit_push.py` | Zero-cost Git automation | Deterministic diff-based conventional commit message generator + `git commit` + `git push`; supports `--hook` and `--dry-run`. |
 
 ### `strutural flow info/` — Architecture & Structural Documentation
 | File | Purpose | Key Details |
