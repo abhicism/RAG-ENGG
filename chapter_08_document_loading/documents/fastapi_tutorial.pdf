@@ -4,41 +4,130 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R] /Count 4 >>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
-endobj
-4 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
 5 0 obj
-<< /Length 264 >>
+<< /Length 858 >>
 stream
 BT
-/F1 12 Tf
-50 760 Td
+/F1 11 Tf
+50 745 Td
 16 TL
-(FastAPI Tutorial) Tj
-T*
-(FastAPI is a modern Python framework used for building APIs.) Tj
-T*
-(It supports automatic API documentation and data validation.) Tj
-T*
-(Pydantic models describe and validate request and response data.) Tj
+(1. What is FastAPI?) Tj
+T* (FastAPI is a modern, high-performance Python web framework used for) Tj
+T* (building REST APIs and backend services using standard Python type) Tj
+T* (hints. Built on Starlette \(ASGI\) and Pydantic, it delivers speed) Tj
+T* (comparable to NodeJS and Go, automatic interactive API documentation) Tj
+T* (at /docs \(Swagger UI\) and /redoc, built-in request/response validation,) Tj
+T* (and a declarative dependency injection system.) Tj
+T* () Tj
+T* (2. Asynchronous and Synchronous Endpoints) Tj
+T* (FastAPI supports both async def and regular def path operation) Tj
+T* (functions. Use async def for non-blocking I/O such as async database) Tj
+T* (drivers or HTTP clients, and regular def for blocking code so FastAPI) Tj
+T* (runs it safely in an external threadpool without blocking the loop.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 799 >>
+stream
+BT
+/F1 11 Tf
+50 745 Td
+16 TL
+(3. How Pydantic Validates Data in FastAPI) Tj
+T* (Pydantic models inherit from pydantic.BaseModel to define the schema) Tj
+T* (and types of request bodies and response payloads. FastAPI uses these) Tj
+T* (models along with Python type hints to parse, coerce, and validate) Tj
+T* (incoming JSON, path parameters, and query parameters automatically.) Tj
+T* (If data fails validation, FastAPI rejects the request with HTTP 422) Tj
+T* (Unprocessable Entity and returns a detailed JSON error payload.) Tj
+T* () Tj
+T* (4. Routing and Error Handling) Tj
+T* (Routes use decorators like @app.get\('/items/{item_id}'\) and) Tj
+T* (@app.post\('/ask'\). Raise fastapi.HTTPException\(status_code=404,) Tj
+T* (detail='Not found'\) to return clean custom JSON error responses.) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 849 >>
+stream
+BT
+/F1 11 Tf
+50 745 Td
+16 TL
+(5. Dependency Injection in FastAPI) Tj
+T* (Dependency injection in FastAPI lets route handlers declare shared) Tj
+T* (requirements using fastapi.Depends\(\). FastAPI automatically executes) Tj
+T* (each dependency callable before the endpoint and injects its return) Tj
+T* (value into the route parameter. Developers use Depends\(\) to share) Tj
+T* (database or vector store connections, enforce authentication and API) Tj
+T* (keys, centralize pagination, and override dependencies in unit tests) Tj
+T* (with app.dependency_overrides.) Tj
+T* () Tj
+T* (6. Middleware and CORS Configuration) Tj
+T* (Configure CORSMiddleware with app.add_middleware\(CORSMiddleware,) Tj
+T* (allow_origins=['http://localhost:5173']\) so browser frontends like) Tj
+T* (React and Vite can call your FastAPI backend without CORS blocks.) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 811 >>
+stream
+BT
+/F1 11 Tf
+50 745 Td
+16 TL
+(7. Running FastAPI with Uvicorn) Tj
+T* (Because FastAPI is an ASGI framework, it runs on an ASGI server such) Tj
+T* (as Uvicorn. From the project root with your virtual environment active,) Tj
+T* (start the development server using:) Tj
+T* (uvicorn chapter_13_fastapi.main:app --reload) Tj
+T* (Uvicorn serves the API at http://127.0.0.1:8000 by default, and the) Tj
+T* (--reload flag watches Python files and restarts on code edits.) Tj
+T* () Tj
+T* (8. Testing and RAG Architecture) Tj
+T* (Use fastapi.testclient.TestClient for automated endpoint tests. In) Tj
+T* (this RAG app, POST /ask embeds the QuestionRequest with) Tj
+T* (SentenceTransformer \(all-MiniLM-L6-v2\), queries ChromaDB for top) Tj
+T* (chunks, and prompts a local Ollama model to return a grounded answer.) Tj
 ET
 endstream
 endobj
 xref
-0 6
+0 12
 0000000000 65535 f 
 0000000015 00000 n 
 0000000064 00000 n 
-0000000121 00000 n 
-0000000247 00000 n 
-0000000317 00000 n 
+0000000140 00000 n 
+0000000210 00000 n 
+0000000336 00000 n 
+0000001244 00000 n 
+0000001370 00000 n 
+0000002219 00000 n 
+0000002345 00000 n 
+0000003244 00000 n 
+0000003372 00000 n 
 trailer
-<< /Size 6 /Root 1 0 R >>
+<< /Size 12 /Root 1 0 R >>
 startxref
-632
+4234
 %%EOF
