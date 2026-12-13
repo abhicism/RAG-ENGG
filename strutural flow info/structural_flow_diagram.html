@@ -345,6 +345,80 @@
       font-family: var(--font-mono);
       font-size: 12px;
     }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-dialog {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 14px;
+      max-width: 580px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-close {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: var(--accent);
+      border-color: var(--primary);
+    }
+
+    .modal-breadcrumbs {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .modal-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .modal-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
   </style>
 </head>
 <body>
@@ -373,7 +447,7 @@
           <span class="legend-item"><span class="swatch" style="background: var(--chart-4)"></span> Data / Vector Store</span>
           <span class="legend-item"><span class="swatch" style="background: var(--muted)"></span> Root / Docs / IDE</span>
         </div>
-        <span class="subtitle">Click any box to inspect details below</span>
+        <span class="subtitle">Click any file for a functionality pop-up, or any folder to inspect</span>
       </div>
 
       <div class="svg-wrap">
@@ -432,6 +506,38 @@
       <p id="gi-desc" class="desc-text">Click any folder or file node in the structural diagram above to inspect its exact path, type, dependencies, and functionality.</p>
     </section>
 
+  </div>
+
+  <!-- FILE FUNCTIONALITY POP-UP MODAL -->
+  <div id="file-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="fm-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="inspector-title" style="margin-bottom: 6px;">
+            <span id="fm-badge" class="pill">File</span>
+            <span id="fm-tech" class="mono-muted"></span>
+          </div>
+          <div id="fm-title" class="mono-path"></div>
+          <div id="fm-breadcrumbs" class="modal-breadcrumbs" style="margin-top: 4px;"></div>
+        </div>
+        <button id="fm-close" class="modal-close" type="button" aria-label="Close pop-up">&times;</button>
+      </div>
+
+      <div id="fm-fn-wrap" class="modal-box hidden">
+        <div class="modal-label">Key Symbols / Entry Points</div>
+        <div id="fm-fn" class="service-fn" style="margin: 0;"></div>
+      </div>
+
+      <div class="modal-box">
+        <div class="modal-label">How This File Works for the Project</div>
+        <p id="fm-desc" class="desc-text" style="color: var(--fg); font-size: 13px;"></p>
+      </div>
+
+      <div id="fm-parent-wrap" class="modal-box hidden">
+        <div class="modal-label">Role Within Parent Module</div>
+        <p id="fm-parent-desc" class="desc-text"></p>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1316,7 +1422,73 @@
     const giDesc = document.getElementById("gi-desc");
     const explorerDetail = document.getElementById("explorer-detail");
 
-    function selectNode(node) {
+    const fileModal = document.getElementById("file-modal");
+    const fmBadge = document.getElementById("fm-badge");
+    const fmTech = document.getElementById("fm-tech");
+    const fmTitle = document.getElementById("fm-title");
+    const fmBreadcrumbs = document.getElementById("fm-breadcrumbs");
+    const fmFnWrap = document.getElementById("fm-fn-wrap");
+    const fmFn = document.getElementById("fm-fn");
+    const fmDesc = document.getElementById("fm-desc");
+    const fmParentWrap = document.getElementById("fm-parent-wrap");
+    const fmParentDesc = document.getElementById("fm-parent-desc");
+    const fmClose = document.getElementById("fm-close");
+
+    function findNodeTrail(node, id, trail = []) {
+      const next = [...trail, node];
+      if (node.id === id) return next;
+      if (!node.children) return null;
+      for (const child of node.children) {
+        const match = findNodeTrail(child, id, next);
+        if (match) return match;
+      }
+      return null;
+    }
+
+    function openFileModal(node) {
+      const trail = findNodeTrail(TREE, node.id) || [node];
+      const parent = trail.length >= 2 ? trail[trail.length - 2] : null;
+
+      fmBadge.textContent = node.badge;
+      fmTech.textContent = node.tech;
+      fmTitle.textContent = node.path;
+      fmBreadcrumbs.textContent = trail.map((t) => t.name).join(" › ");
+      fmDesc.textContent = node.desc;
+
+      if (node.fn) {
+        fmFn.textContent = node.fn;
+        fmFnWrap.classList.remove("hidden");
+      } else {
+        fmFnWrap.classList.add("hidden");
+      }
+
+      if (parent && parent.id !== "root") {
+        fmParentDesc.textContent = `${parent.path} (${parent.badge}): ${parent.desc}`;
+        fmParentWrap.classList.remove("hidden");
+      } else {
+        fmParentWrap.classList.add("hidden");
+      }
+
+      const dialog = fileModal.querySelector(".modal-dialog");
+      dialog.style.borderTopColor = CAT_COLOR[node.category] || "var(--primary)";
+      fileModal.classList.remove("hidden");
+    }
+
+    function closeFileModal() {
+      fileModal.classList.add("hidden");
+    }
+
+    fmClose.addEventListener("click", closeFileModal);
+    fileModal.addEventListener("click", (e) => {
+      if (e.target === fileModal) closeFileModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !fileModal.classList.contains("hidden")) {
+        closeFileModal();
+      }
+    });
+
+    function selectNode(node, openPopup = false) {
       giBadge.textContent = node.badge;
       giPath.textContent = node.path;
       giTech.textContent = node.tech;
@@ -1341,6 +1513,11 @@
       document.querySelectorAll(".service-card").forEach((c) => {
         c.classList.toggle("selected", c.dataset.id === node.id);
       });
+
+      const isLeafFile = !node.children || node.children.length === 0;
+      if (openPopup && isLeafFile) {
+        openFileModal(node);
+      }
     }
 
     function buildSvgTree() {
@@ -1439,7 +1616,7 @@
         g.appendChild(title);
         g.appendChild(rect);
         g.appendChild(text);
-        g.addEventListener("click", () => selectNode(node));
+        g.addEventListener("click", () => selectNode(node, true));
         svg.appendChild(g);
       }
 
@@ -1521,7 +1698,7 @@
             else expanded.add(node.id);
             renderTreeList();
           }
-          selectNode(node);
+          selectNode(node, !hasChildren);
         });
 
         container.appendChild(row);
@@ -1636,7 +1813,7 @@
           <div class="service-fn">${svc.fn || ""}</div>
           <p class="desc-text" style="color: var(--fg);">${svc.desc}</p>
         `;
-        card.addEventListener("click", () => selectNode(svc));
+        card.addEventListener("click", () => selectNode(svc, true));
         grid.appendChild(card);
       });
     }
