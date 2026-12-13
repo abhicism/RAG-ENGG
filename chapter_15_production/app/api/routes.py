@@ -1,56 +1,62 @@
-"""FastAPI route definitions for health checks and RAG Q&A."""
-
-import logging
-
 from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel
 
-from ..core.config import get_settings
-from ..database.chroma import get_collection
-from ..schemas.request import AskResponse, HealthResponse, QuestionRequest
-from ..services.generation_service import generate_answer
-from ..services.retrieval_service import retrieve_chunks
+from app.services.retrieval_service import retrieve_documents
+from app.services.generation_service import generate_answer
 
-
-logger = logging.getLogger(__name__)
+# Create a modular FastAPI router for RAG API endpoints
 router = APIRouter()
 
 
-@router.get("/health", response_model=HealthResponse)
-def health_check() -> HealthResponse:
-    """Verify ChromaDB collection connectivity and report document count."""
-    settings = get_settings()
-    collection = get_collection()
-    return HealthResponse(
-        status="ok",
-        collection=settings.chroma_collection_name,
-        document_count=collection.count(),
-    )
+# Define and validate the expected JSON request body for POST /ask
+class QuestionRequest(BaseModel):
+    question: str
 
 
-@router.post("/ask", response_model=AskResponse)
-def ask_question(request: QuestionRequest) -> AskResponse:
-    """Retrieve matching chunks from ChromaDB and answer via Ollama."""
+# Expose POST /ask to handle RAG question-answering requests
+@router.post("/ask")
+def ask_question(request: QuestionRequest):
+
+    # Remove leading/trailing whitespace and reject blank questions
     question = request.question.strip()
+
     if not question:
-        raise HTTPException(status_code=400, detail="Question cannot be empty")
+        raise HTTPException(
+            status_code=400,
+            detail="Question cannot be empty"
+        )
 
     try:
-        chunks = retrieve_chunks(question)
+        # 1. Retrieve the top matching document chunks from ChromaDB
+        chunks = retrieve_documents(question)
+
+        # Return 404 if no matching chunks were found in the vector store
         if not chunks:
-            return AskResponse(
-                question=question,
-                answer="No relevant documents found.",
-                retrieved_chunks=[],
+            raise HTTPException(
+                status_code=404,
+                detail="No relevant documents found"
             )
 
-        answer = generate_answer(question=question, chunks=chunks)
-        return AskResponse(
-            question=question,
-            answer=answer,
-            retrieved_chunks=chunks,
-        )
+        # 2. Merge retrieved chunks into a single context string for the prompt
+        context = "\n\n".join(chunks)
+
+        # 3. Generate a grounded answer from Ollama using the context and question
+        answer = generate_answer(question, context)
+
+        # 4. Return the question, generated answer, and source chunks as JSON
+        return {
+            "question": question,
+            "answer": answer,
+            "retrieved_chunks": chunks
+        }
+
+    # Re-raise expected HTTP errors (e.g., 404) without turning them into 500s
     except HTTPException:
         raise
-    except Exception as exc:
-        logger.exception("Error processing /ask request")
-        raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+    # Catch unexpected failures (DB/LLM errors) and return a generic 500 error
+    except Exception:
+        raise HTTPException(
+            status_code=500,
+            detail="Internal server error"
+        )
