@@ -455,17 +455,17 @@
         {
           "path": "chapter_15_production/app/services/embedding_service.py",
           "type": "python_script",
-          "functionality": "Caches SentenceTransformer model and embeds query strings with normalized vectors."
+          "functionality": "Loads SentenceTransformer(EMBEDDING_MODEL) at import time and defines create_embedding(text) to encode L2-normalized vectors (normalize_embeddings=True) and return .tolist() for ChromaDB."
         },
         {
           "path": "chapter_15_production/app/services/retrieval_service.py",
           "type": "python_script",
-          "functionality": "Queries ChromaDB for the top-k matching document chunks using embed_query()."
+          "functionality": "Defines retrieve_documents(question) to embed the question via create_embedding(question), query ChromaDB with collection.query(query_embeddings=[embedding], n_results=TOP_K), and return results['documents'][0]."
         },
         {
           "path": "chapter_15_production/app/services/generation_service.py",
           "type": "python_script",
-          "functionality": "Constructs context-grounded RAG prompts and calls Ollama chat API."
+          "functionality": "Defines build_rag_prompt(question, chunks) for strict context-only prompting and generate_answer(question, chunks) to call ollama.Client or ollama.chat with settings.ollama_model and return the response content."
         }
       ]
     },

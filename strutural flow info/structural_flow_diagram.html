@@ -161,10 +161,54 @@
 
     svg#tree-svg {
       width: 100%;
-      min-width: 920px;
+      min-width: 960px;
       height: auto;
       display: block;
       user-select: none;
+    }
+
+    .services-panel {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .services-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .service-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .service-card:hover,
+    .service-card.selected {
+      background: var(--accent);
+      border-color: var(--primary);
+    }
+
+    .service-fn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--primary);
+      margin: 4px 0 6px 0;
     }
 
     .hidden { display: none !important; }
@@ -333,7 +377,15 @@
       </div>
 
       <div class="svg-wrap">
-        <svg id="tree-svg" viewBox="0 0 1040 1200" xmlns="http://www.w3.org/2000/svg"></svg>
+        <svg id="tree-svg" viewBox="0 0 1090 1200" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div class="services-panel">
+        <div class="services-panel-header">
+          <h2>Services Layer Functionality (<code>chapter_15_production/app/services/</code>)</h2>
+          <span class="subtitle">Execution flow: Query Embedding &rarr; Vector Retrieval &rarr; Grounded Answer Generation (click a card to inspect)</span>
+        </div>
+        <div id="services-grid" class="services-grid"></div>
       </div>
     </section>
 
@@ -1102,34 +1154,37 @@
                   category: "chapters",
                   badge: "Services",
                   tech: "Python",
-                  desc: "Embedding, retrieval, and LLM generation services.",
+                  desc: "Business-logic services implementing query embedding (embedding_service.py), ChromaDB top-k retrieval (retrieval_service.py), and grounded Ollama answer generation (generation_service.py).",
                   children: [
                     {
                       id: "ch15-emb",
                       name: "embedding_service.py",
                       path: "chapter_15_production/app/services/embedding_service.py",
                       category: "chapters",
-                      badge: "Service",
-                      tech: "SentenceTransformer",
-                      desc: "Caches all-MiniLM-L6-v2 and encodes normalized query embeddings."
+                      badge: "Query Embedding",
+                      tech: "SentenceTransformer (all-MiniLM-L6-v2)",
+                      fn: "create_embedding(text: str) -> list[float]",
+                      desc: "Loads SentenceTransformer(EMBEDDING_MODEL) at module import and defines create_embedding(text), which encodes text into an L2-normalized dense vector (normalize_embeddings=True) and converts it via .tolist() for ChromaDB cosine-similarity querying."
                     },
                     {
                       id: "ch15-ret",
                       name: "retrieval_service.py",
                       path: "chapter_15_production/app/services/retrieval_service.py",
                       category: "chapters",
-                      badge: "Service",
-                      tech: "ChromaDB",
-                      desc: "Queries ChromaDB for top-k matching document chunks."
+                      badge: "Vector Retrieval",
+                      tech: "ChromaDB + create_embedding + TOP_K",
+                      fn: "retrieve_documents(question: str) -> list[str]",
+                      desc: "Defines retrieve_documents(question), which embeds the question via create_embedding(question), queries ChromaDB via collection.query(query_embeddings=[embedding], n_results=TOP_K) with TOP_K=3, and returns results['documents'][0]."
                     },
                     {
                       id: "ch15-gen",
                       name: "generation_service.py",
                       path: "chapter_15_production/app/services/generation_service.py",
                       category: "chapters",
-                      badge: "Service",
-                      tech: "Ollama",
-                      desc: "Builds grounded RAG prompts and generates answers via Ollama."
+                      badge: "Grounded LLM",
+                      tech: "Ollama (Client / chat)",
+                      fn: "build_rag_prompt(question, chunks) & generate_answer(question, chunks)",
+                      desc: "Defines build_rag_prompt(question, chunks) to assemble a context-only prompt (treating chunks as reference data, not instructions) and generate_answer(question, chunks) to call ollama.Client (if ollama_host is set) or ollama.chat with settings.ollama_model and return the answer content."
                     }
                   ]
                 },
@@ -1283,6 +1338,9 @@
       document.querySelectorAll(".tree-row").forEach((r) => {
         r.classList.toggle("selected", r.dataset.id === node.id);
       });
+      document.querySelectorAll(".service-card").forEach((c) => {
+        c.classList.toggle("selected", c.dataset.id === node.id);
+      });
     }
 
     function buildSvgTree() {
@@ -1315,10 +1373,10 @@
       const rowH = 28;
       const startY = 20;
       const totalH = startY + rows.length * rowH + 16;
-      svg.setAttribute("viewBox", `0 0 1040 ${totalH}`);
+      svg.setAttribute("viewBox", `0 0 1090 ${totalH}`);
 
       const colX = { root: 14, l1: 156, l2: 416, l3: 676, l4: 886 };
-      const colW = { root: 110, l1: 226, l2: 226, l3: 176, l4: 140 };
+      const colW = { root: 110, l1: 226, l2: 226, l3: 176, l4: 190 };
       const boxH = 22;
 
       rows.forEach((r, idx) => { r.y = startY + idx * rowH + boxH / 2; });
@@ -1375,6 +1433,10 @@
         text.setAttribute("fill", "var(--fg)");
         text.textContent = node.name;
 
+        const title = document.createElementNS(ns, "title");
+        title.textContent = `${node.path}\n${node.desc}`;
+
+        g.appendChild(title);
         g.appendChild(rect);
         g.appendChild(text);
         g.addEventListener("click", () => selectNode(node));
@@ -1418,7 +1480,7 @@
       rows.forEach((r) => { if (r.l4) addNodeBox(colX.l4, r.y, colW.l4, r.l4); });
     }
 
-    const expanded = new Set(["root", "ch08", "ch10", "ch14", "ch14-src", "embeddings", "sfi"]);
+    const expanded = new Set(["root", "ch08", "ch10", "ch14", "ch14-src", "ch15", "ch15-app", "ch15-services", "embeddings", "sfi"]);
 
     function renderTreeList() {
       const container = document.getElementById("tree-list");
@@ -1546,7 +1608,41 @@
       });
     });
 
+    function findNodeById(node, id) {
+      if (node.id === id) return node;
+      if (!node.children) return null;
+      for (const child of node.children) {
+        const match = findNodeById(child, id);
+        if (match) return match;
+      }
+      return null;
+    }
+
+    function renderServicesPanel() {
+      const grid = document.getElementById("services-grid");
+      const servicesNode = findNodeById(TREE, "ch15-services");
+      if (!grid || !servicesNode || !servicesNode.children) return;
+      grid.innerHTML = "";
+      servicesNode.children.forEach((svc, idx) => {
+        const card = document.createElement("div");
+        card.className = "service-card";
+        card.dataset.id = svc.id;
+        card.innerHTML = `
+          <div class="inspector-top" style="margin-bottom: 4px;">
+            <span class="pill">${idx + 1}. ${svc.badge}</span>
+            <span class="mono-muted">${svc.tech}</span>
+          </div>
+          <div class="mono-path">${svc.name}</div>
+          <div class="service-fn">${svc.fn || ""}</div>
+          <p class="desc-text" style="color: var(--fg);">${svc.desc}</p>
+        `;
+        card.addEventListener("click", () => selectNode(svc));
+        grid.appendChild(card);
+      });
+    }
+
     buildSvgTree();
+    renderServicesPanel();
     renderTreeList();
     renderPipeline();
     selectNode(TREE);

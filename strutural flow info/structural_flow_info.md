@@ -82,8 +82,8 @@ RAG ENG/
 │       ├── schemas/                    # Pydantic request/response models
 │       │   └── request.py              # QuestionRequest, AskResponse, and HealthResponse schemas
 │       └── services/                   # Business logic services
-│           ├── embedding_service.py    # Cached SentenceTransformer query embedding helper
-│           ├── retrieval_service.py    # Embeds query and retrieves top-k chunks from ChromaDB
+│           ├── embedding_service.py    # Loads SentenceTransformer and provides create_embedding(text)
+│           ├── retrieval_service.py    # Embeds query and retrieves top-k chunks via retrieve_documents(question)
 │           └── generation_service.py   # Builds grounded prompt and calls Ollama chat API
 ├── scripts/                            # Automation utility scripts
 │   └── auto_commit_push.py             # Generates conventional commit message from git diff and pushes
@@ -229,9 +229,9 @@ flowchart LR
 | `chapter_15_production/app/core/config.py` | Configuration module | Loads `.env` settings into `Settings` (Chroma path, collection, embedding model, Ollama model/host, `top_k`, CORS origins) via `get_settings()`. |
 | `chapter_15_production/app/database/chroma.py` | ChromaDB access layer | Caches `chromadb.PersistentClient` (`get_chroma_client()`) and resolves the configured collection via `get_collection()`. |
 | `chapter_15_production/app/schemas/request.py` | Pydantic schemas | Defines `QuestionRequest`, `AskResponse`, and `HealthResponse`. |
-| `chapter_15_production/app/services/embedding_service.py` | Embedding service | Caches `SentenceTransformer` (`get_embedding_model()`) and provides `embed_query(text)` with `normalize_embeddings=True`. |
-| `chapter_15_production/app/services/retrieval_service.py` | Retrieval service | Implements `retrieve_chunks(question, top_k)` to embed queries and fetch top-k matching chunks from ChromaDB. |
-| `chapter_15_production/app/services/generation_service.py` | Generation service | Implements `build_rag_prompt(question, chunks)` and `generate_answer(question, chunks)` using `ollama.chat` / `ollama.Client`. |
+| `chapter_15_production/app/services/embedding_service.py` | Embedding service | Loads `SentenceTransformer(EMBEDDING_MODEL)` (`all-MiniLM-L6-v2`) at import time and defines `create_embedding(text)` with `normalize_embeddings=True`, returning `.tolist()` for ChromaDB. |
+| `chapter_15_production/app/services/retrieval_service.py` | Retrieval service | Defines `retrieve_documents(question)` to embed `question` via `create_embedding(question)`, run `collection.query(query_embeddings=[embedding], n_results=TOP_K)` (`TOP_K = 3`), and return `results["documents"][0]`. |
+| `chapter_15_production/app/services/generation_service.py` | Generation service | Defines `build_rag_prompt(question, chunks)` (context-only reference-data prompt) and `generate_answer(question, chunks)` using `ollama.Client(host=settings.ollama_host).chat(...)` or `ollama.chat(...)` with `settings.ollama_model`. |
 
 ### `.agents/` — Antigravity Lifecycle Hooks
 | File | Purpose | Key Details |
