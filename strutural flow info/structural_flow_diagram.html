@@ -52,7 +52,7 @@
     }
 
     .container {
-      max-width: 1152px;
+      max-width: 1360px;
       margin: 0 auto;
       padding: 20px 16px;
       display: flex;
@@ -161,7 +161,7 @@
 
     svg#tree-svg {
       width: 100%;
-      min-width: 960px;
+      min-width: 1220px;
       height: auto;
       display: block;
       user-select: none;
@@ -399,7 +399,7 @@
 
     .modal-breadcrumbs {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13px;
       color: var(--muted);
       word-break: break-word;
     }
@@ -408,16 +408,16 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px;
+      padding: 14px;
     }
 
     .modal-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--primary);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
   </style>
 </head>
@@ -451,7 +451,7 @@
       </div>
 
       <div class="svg-wrap">
-        <svg id="tree-svg" viewBox="0 0 1090 1200" xmlns="http://www.w3.org/2000/svg"></svg>
+        <svg id="tree-svg" viewBox="0 0 1290 1400" xmlns="http://www.w3.org/2000/svg"></svg>
       </div>
 
       <div class="services-panel">
@@ -517,7 +517,7 @@
             <span id="fm-badge" class="pill">File</span>
             <span id="fm-tech" class="mono-muted"></span>
           </div>
-          <div id="fm-title" class="mono-path"></div>
+          <div id="fm-title" class="mono-path" style="font-size: 15px;"></div>
           <div id="fm-breadcrumbs" class="modal-breadcrumbs" style="margin-top: 4px;"></div>
         </div>
         <button id="fm-close" class="modal-close" type="button" aria-label="Close pop-up">&times;</button>
@@ -525,17 +525,17 @@
 
       <div id="fm-fn-wrap" class="modal-box hidden">
         <div class="modal-label">Key Symbols / Entry Points</div>
-        <div id="fm-fn" class="service-fn" style="margin: 0;"></div>
+        <div id="fm-fn" class="service-fn" style="margin: 0; font-size: 13px;"></div>
       </div>
 
       <div class="modal-box">
         <div class="modal-label">How This File Works for the Project</div>
-        <p id="fm-desc" class="desc-text" style="color: var(--fg); font-size: 13px;"></p>
+        <p id="fm-desc" class="desc-text" style="color: var(--fg); font-size: 14px;"></p>
       </div>
 
       <div id="fm-parent-wrap" class="modal-box hidden">
         <div class="modal-label">Role Within Parent Module</div>
-        <p id="fm-parent-desc" class="desc-text"></p>
+        <p id="fm-parent-desc" class="desc-text" style="font-size: 13px;"></p>
       </div>
     </div>
   </div>
@@ -1547,14 +1547,14 @@
         }
       });
 
-      const rowH = 28;
+      const rowH = 34;
       const startY = 20;
       const totalH = startY + rows.length * rowH + 16;
-      svg.setAttribute("viewBox", `0 0 1090 ${totalH}`);
+      svg.setAttribute("viewBox", `0 0 1290 ${totalH}`);
 
-      const colX = { root: 14, l1: 156, l2: 416, l3: 676, l4: 886 };
-      const colW = { root: 110, l1: 226, l2: 226, l3: 176, l4: 190 };
-      const boxH = 22;
+      const colX = { root: 14, l1: 161, l2: 457, l3: 835, l4: 1067 };
+      const colW = { root: 115, l1: 264, l2: 346, l3: 200, l4: 208 };
+      const boxH = 28;
 
       rows.forEach((r, idx) => { r.y = startY + idx * rowH + boxH / 2; });
 
@@ -1602,9 +1602,9 @@
         rect.dataset.id = node.id;
 
         const text = document.createElementNS(ns, "text");
-        text.setAttribute("x", x + 8);
-        text.setAttribute("y", yCenter + 4);
-        text.setAttribute("font-size", "12");
+        text.setAttribute("x", x + 10);
+        text.setAttribute("y", yCenter + 5);
+        text.setAttribute("font-size", "14");
         text.setAttribute("font-family", "ui-monospace, SFMono-Regular, Menlo, monospace");
         text.setAttribute("font-weight", node.children ? "700" : "400");
         text.setAttribute("fill", "var(--fg)");
