@@ -6,6 +6,9 @@ This document describes the directory structure, file-level functionality, and e
 
 ```text
 RAG ENG/
+├── .github/                            # GitHub repository automation
+│   └── workflows/
+│       └── update-rollback-baseline.yml # Moves the rollback tag to each pushed main commit
 ├── AGENTS.md                           # Workspace rules enforcing automatic structural flow updates
 ├── .gitignore                          # Excludes caches, .venv, .env, vector_store/, and OS files
 ├── README.md                           # Project layout, venv setup, and run commands
@@ -237,6 +240,11 @@ flowchart LR
 | File | Purpose | Key Details |
 | --- | --- | --- |
 | `.agents/hooks.json` | Lifecycle hook config | Registers a `Stop` hook running `scripts/auto_commit_push.py --hook` after agent turns complete (`NO_TOOL_CALL`). |
+
+### `.github/workflows/` — GitHub Actions Automation
+| File | Purpose | Key Details |
+| --- | --- | --- |
+| `.github/workflows/update-rollback-baseline.yml` | Rollback checkpoint updater | After each successful push to `main`, moves and force-pushes the `rollback-baseline-2026-12-15` tag to that pushed commit. |
 
 ### `scripts/` — Automation Utilities
 | File | Purpose | Key Details |

@@ -551,6 +551,37 @@
       desc: "Root workspace containing foundational RAG concept folders, an integrated chapter-by-chapter RAG pipeline, project dependencies, and architecture documentation.",
       children: [
         {
+          id: "github",
+          name: ".github/",
+          path: ".github/",
+          category: "meta",
+          badge: "GitHub Automation",
+          tech: "GitHub Actions",
+          desc: "Repository workflows for automation after pushes.",
+          children: [
+            {
+              id: "github-workflows",
+              name: "workflows/",
+              path: ".github/workflows/",
+              category: "meta",
+              badge: "Workflow Folder",
+              tech: "GitHub Actions",
+              desc: "Automated repository workflows.",
+              children: [
+                {
+                  id: "github-rollback-baseline",
+                  name: "update-rollback-baseline.yml",
+                  path: ".github/workflows/update-rollback-baseline.yml",
+                  category: "meta",
+                  badge: "GitHub Actions Workflow",
+                  tech: "YAML, GitHub Actions",
+                  desc: "Moves the rollback-baseline-2026-12-15 tag to each pushed main commit."
+                }
+              ]
+            }
+          ]
+        },
+        {
           id: "agents",
           name: "AGENTS.md",
           path: "AGENTS.md",

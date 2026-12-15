@@ -108,6 +108,17 @@
   ],
   "folders": [
     {
+      "name": ".github",
+      "role": "GitHub Actions automation",
+      "files": [
+        {
+          "path": ".github/workflows/update-rollback-baseline.yml",
+          "type": "github_actions_workflow",
+          "functionality": "After each successful push to main, moves the rollback-baseline-2026-12-15 tag to the pushed commit."
+        }
+      ]
+    },
+    {
       "name": ".",
       "role": "Root configuration, documentation, and dependency specification",
       "files": [
