@@ -1,3 +1,8 @@
+# Note: Run server from the project root (RAG ENG):
+#   .\.venv\Scripts\Activate.ps1
+#   cd chapter_15_production
+#   uvicorn app.main:app --reload
+
 from fastapi import FastAPI
 from app.api.routes import router
 
