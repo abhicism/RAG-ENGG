@@ -9,5 +9,5 @@ client = chromadb.PersistentClient(
 
 # Access existing collection
 collection = client.get_collection(
-    name="fastapi_docs"
+    name="rag_documents"
 )

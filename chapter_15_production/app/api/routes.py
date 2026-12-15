@@ -1,3 +1,4 @@
+#it is responsible for defining the API endpoints (URLs) of your RAG application.
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
