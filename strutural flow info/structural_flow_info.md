@@ -90,6 +90,8 @@ RAG ENG/
 │           └── generation_service.py   # Builds grounded prompt and calls Ollama chat API
 ├── scripts/                            # Automation utility scripts
 │   └── auto_commit_push.py             # Generates conventional commit message from git diff and pushes
+├── notes/                              # Project study & architecture notes
+│   └── difference_between_two_main_files.md # Compares chapter_13_fastapi/main.py and chapter_15_production/app/main.py
 └── strutural flow info/                # Repository structure & flow documentation
     ├── RAG_ENG_Project_Structure_and_Code.pdf  # Offline PDF with full project structure, diagram, and source code
     ├── structural_flow_diagram.html    # Interactive HTML/SVG structural tree diagram & node inspector
@@ -245,6 +247,11 @@ flowchart LR
 | File | Purpose | Key Details |
 | --- | --- | --- |
 | `.github/workflows/update-rollback-baseline.yml` | Rollback checkpoint updater | After each successful push to `main`, moves and force-pushes the `rollback-baseline-2026-12-15` tag to that pushed commit. |
+
+### `notes/` — Project Study & Architecture Notes
+| File | Purpose | Key Details |
+| --- | --- | --- |
+| `notes/difference_between_two_main_files.md` | FastAPI comparison note | Compares `chapter_13_fastapi/main.py` (monolithic RAG FastAPI connection) and `chapter_15_production/app/main.py` (modular production-style backend structure). |
 
 ### `scripts/` — Automation Utilities
 | File | Purpose | Key Details |

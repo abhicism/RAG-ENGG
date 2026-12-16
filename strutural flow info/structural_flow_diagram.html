@@ -501,7 +501,7 @@
           <span id="gi-badge" class="pill">Project Root</span>
           <span id="gi-path" class="mono-path">RAG ENG/</span>
         </div>
-        <span id="gi-tech" class="mono-muted">Python 3.10+ & React/Vite • 15 Folders</span>
+        <span id="gi-tech" class="mono-muted">Python 3.10+ & React/Vite • 16 Folders</span>
       </div>
       <p id="gi-desc" class="desc-text">Click any folder or file node in the structural diagram above to inspect its exact path, type, dependencies, and functionality.</p>
     </section>
@@ -547,7 +547,7 @@
       path: "RAG ENG/",
       category: "root",
       badge: "Project Root",
-      tech: "Python 3.10+ & React/Vite • 15 Folders",
+      tech: "Python 3.10+ & React/Vite • 16 Folders",
       desc: "Root workspace containing foundational RAG concept folders, an integrated chapter-by-chapter RAG pipeline, project dependencies, and architecture documentation.",
       children: [
         {
@@ -1370,6 +1370,26 @@
           ]
         },
         {
+          id: "notes",
+          name: "notes/",
+          path: "notes/",
+          category: "meta",
+          badge: "Study Notes",
+          tech: "Markdown",
+          desc: "Project study and architectural comparison notes.",
+          children: [
+            {
+              id: "notes-two-main",
+              name: "difference_between_two_main_files.md",
+              path: "notes/difference_between_two_main_files.md",
+              category: "meta",
+              badge: "Architecture Note",
+              tech: "Markdown",
+              desc: "Compares chapter_13_fastapi/main.py (connecting RAG with FastAPI in one file) and chapter_15_production/app/main.py (organizing FastAPI into a production-style modular backend structure)."
+            }
+          ]
+        },
+        {
           id: "scripts",
           name: "scripts/",
           path: "scripts/",
@@ -1688,7 +1708,7 @@
       rows.forEach((r) => { if (r.l4) addNodeBox(colX.l4, r.y, colW.l4, r.l4); });
     }
 
-    const expanded = new Set(["root", "ch08", "ch10", "ch14", "ch14-src", "ch15", "ch15-app", "ch15-services", "embeddings", "sfi"]);
+    const expanded = new Set(["root", "ch08", "ch10", "ch14", "ch14-src", "ch15", "ch15-app", "ch15-services", "embeddings", "notes", "sfi"]);
 
     function renderTreeList() {
       const container = document.getElementById("tree-list");
