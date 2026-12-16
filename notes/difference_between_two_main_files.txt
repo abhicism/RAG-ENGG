@@ -32,3 +32,4 @@ Key Takeaway
 ------------
 Chapter 13 puts the whole RAG API in main.py to connect FastAPI quickly.
 Chapter 15 keeps main.py minimal and moves config, DB, routes, and RAG logic into separate modules.
+===================================================================
