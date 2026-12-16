@@ -485,9 +485,9 @@
       "role": "Project study and architectural comparison notes",
       "files": [
         {
-          "path": "notes/difference_between_two_main_files.md",
+          "path": "notes/difference_between_two_main_files.txt",
           "type": "documentation",
-          "functionality": "Compares chapter_13_fastapi/main.py (connecting RAG with FastAPI in one file) and chapter_15_production/app/main.py (organizing FastAPI into a production-style modular backend structure)."
+          "functionality": "Concise plain-text note comparing chapter_13_fastapi/main.py (connecting RAG with FastAPI in one file) and chapter_15_production/app/main.py (organizing FastAPI into a production-style modular backend structure)."
         }
       ]
     },

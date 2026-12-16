@@ -1,0 +1,34 @@
+Difference Between Two Main Files (chapter_13_fastapi/main.py and chapter_15_production/app/main.py)
+=====================================================================================================
+
+Overview
+--------
+- Chapter 13: Connecting RAG with FastAPI.
+- Chapter 15: Organizing FastAPI into a production-style backend structure.
+
+1. chapter_13_fastapi/main.py (Chapter 13)
+------------------------------------------
+- Everything lives in one file (126 lines).
+- Creates FastAPI(title="RAG Assistant") and configures CORS for http://localhost:5173.
+- Directly connects to ChromaDB (chapter_10_ingestion/vector_store) and loads SentenceTransformer("all-MiniLM-L6-v2").
+- Defines QuestionRequest and @app.post("/ask") inline.
+- Builds the prompt and calls ollama.chat(model="llama3.2") directly inside the route.
+- Good for learning and quick prototypes, but hard to scale or test in isolation.
+
+2. chapter_15_production/app/main.py (Chapter 15)
+-------------------------------------------------
+- Acts only as a clean 15-line app entrypoint: creates FastAPI(title="Production RAG Assistant") and mounts app.include_router(router).
+- Keeps all business logic out of main.py by splitting responsibilities into layers:
+  - app/api/routes.py               -> HTTP route (/ask) and error handling (400, 404, 500)
+  - app/core/config.py              -> Settings (DB_PATH, EMBEDDING_MODEL, LLM_MODEL, TOP_K)
+  - app/database/chroma.py          -> ChromaDB PersistentClient and collection lookup
+  - app/services/embedding_service.py  -> Embedding model loading and create_embedding()
+  - app/services/retrieval_service.py  -> Vector search via retrieve_documents()
+  - app/services/generation_service.py -> Prompt building and Ollama chat via generate_answer()
+  - app/schemas/request.py          -> Reusable Pydantic schemas
+- Easy to maintain, test, and extend as the backend grows.
+
+Key Takeaway
+------------
+Chapter 13 puts the whole RAG API in main.py to connect FastAPI quickly.
+Chapter 15 keeps main.py minimal and moves config, DB, routes, and RAG logic into separate modules.
