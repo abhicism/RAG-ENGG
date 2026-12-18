@@ -88,6 +88,8 @@ RAG ENG/
 │           ├── embedding_service.py    # Loads SentenceTransformer and provides create_embedding(text)
 │           ├── retrieval_service.py    # Embeds query and retrieves top-k chunks via retrieve_documents(question)
 │           └── generation_service.py   # Builds grounded prompt and calls Ollama chat API
+├── chapter_16_evaluation/              # Retrieval quality evaluation metrics
+│   └── retrieval_metrics.py            # Computes Hit Rate@K, Precision@K, Recall@K, and MRR against ChromaDB
 ├── scripts/                            # Automation utility scripts
 │   └── auto_commit_push.py             # Generates conventional commit message from git diff and pushes
 ├── notes/                              # Project study & architecture notes
@@ -117,6 +119,7 @@ flowchart LR
     H --> I["9. FastAPI RAG Service<br/>chapter_13_fastapi/main.py<br/>(FastAPI POST /ask -> ChromaDB + Ollama)"]
     I --> J["10. Frontend UI<br/>chapter_14_frontend/src/App.tsx<br/>(React 19 + TypeScript + Vite 8)"]
     I --> K["11. Production FastAPI Architecture<br/>chapter_15_production/app/main.py<br/>(Modular Config, Schemas, DB, Services & Routes)"]
+    G --> L["12. Retrieval Evaluation<br/>chapter_16_evaluation/retrieval_metrics.py<br/>(Hit Rate@K, Precision@K, Recall@K, MRR)"]
 ```
 
 ---
@@ -238,6 +241,11 @@ flowchart LR
 | `chapter_15_production/app/services/retrieval_service.py` | Retrieval service | Defines `retrieve_documents(question)` to embed `question` via `create_embedding(question)`, run `collection.query(query_embeddings=[embedding], n_results=TOP_K)` (`TOP_K = 3`), and return `results["documents"][0]`. |
 | `chapter_15_production/app/services/generation_service.py` | Generation service | Defines `build_rag_prompt(question, chunks)` (context-only reference-data prompt) and `generate_answer(question, chunks)` using `ollama.Client(host=settings.ollama_host).chat(...)` or `ollama.chat(...)` with `settings.ollama_model`. |
 
+### `chapter_16_evaluation/` — Retrieval Quality Evaluation
+| File | Purpose | Key Details |
+| --- | --- | --- |
+| `chapter_16_evaluation/retrieval_metrics.py` | Retrieval evaluation script | Connects to `chapter_10_ingestion/vector_store` (`"rag_documents"`), encodes benchmark queries with `all-MiniLM-L6-v2` (`normalize_embeddings=True`), queries top `TOP_K` (`3`) chunk IDs, and prints per-query and aggregate `Hit@K`, `Precision@K`, `Recall@K`, and `MRR`. |
+
 ### `.agents/` — Antigravity Lifecycle Hooks
 | File | Purpose | Key Details |
 | --- | --- | --- |
@@ -264,4 +272,4 @@ flowchart LR
 | `strutural flow info/RAG_ENG_Project_Structure_and_Code.pdf` | Offline PDF bundle | Printable/downloadable PDF containing the full directory tree, SVG pipeline flow, file inventory, and syntax-highlighted source code across the repository. |
 | `strutural flow info/structural_flow_diagram.html` | Interactive structural diagram | Self-contained HTML/SVG hierarchy tree and expandable folder/file inspector. |
 | `strutural flow info/structural_flow_info.md` | Markdown flow guide | Directory tree, Mermaid pipeline diagram, and folder/file functionality tables. |
-| `strutural flow info/structural_flow_info.json` | JSON specification | Machine-readable catalog of the 10 pipeline stages, folders, and files. |
+| `strutural flow info/structural_flow_info.json` | JSON specification | Machine-readable catalog of the 12 pipeline stages, folders, and files. |

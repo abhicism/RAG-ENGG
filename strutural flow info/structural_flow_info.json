@@ -104,6 +104,14 @@
       "entry_point": "chapter_15_production/app/main.py",
       "libraries": ["fastapi", "pydantic", "chromadb", "sentence-transformers", "ollama", "python-dotenv", "uvicorn"],
       "description": "Modular production layout separating FastAPI routes, Pydantic schemas, environment config, ChromaDB access, and embedding/retrieval/generation services."
+    },
+    {
+      "stage": 12,
+      "name": "Retrieval Evaluation",
+      "folder": "chapter_16_evaluation",
+      "entry_point": "chapter_16_evaluation/retrieval_metrics.py",
+      "libraries": ["chromadb", "sentence-transformers"],
+      "description": "Evaluates semantic retrieval quality over benchmark queries using Hit Rate@K, Precision@K, Recall@K, and Mean Reciprocal Rank (MRR)."
     }
   ],
   "folders": [
@@ -477,6 +485,17 @@
           "path": "chapter_15_production/app/services/generation_service.py",
           "type": "python_script",
           "functionality": "Defines build_rag_prompt(question, chunks) for strict context-only prompting and generate_answer(question, chunks) to call ollama.Client or ollama.chat with settings.ollama_model and return the response content."
+        }
+      ]
+    },
+    {
+      "name": "chapter_16_evaluation",
+      "role": "Retrieval evaluation metrics for ChromaDB vector search",
+      "files": [
+        {
+          "path": "chapter_16_evaluation/retrieval_metrics.py",
+          "type": "python_script",
+          "functionality": "Queries chapter_10_ingestion/vector_store ('rag_documents') with all-MiniLM-L6-v2 embeddings over a ground-truth evaluation dataset and reports Hit@K, Precision@K, Recall@K, and MRR."
         }
       ]
     },
