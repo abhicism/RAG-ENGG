@@ -507,6 +507,11 @@
           "path": "notes/difference_between_two_main_files.txt",
           "type": "documentation",
           "functionality": "Concise plain-text note comparing chapter_13_fastapi/main.py (connecting RAG with FastAPI in one file) and chapter_15_production/app/main.py (organizing FastAPI into a production-style modular backend structure)."
+        },
+        {
+          "path": "notes/python_virtual_env_setup.txt",
+          "type": "documentation",
+          "functionality": "Step-by-step guide to creating, activating, installing requirements in, and running Python scripts using .venv on Windows PowerShell."
         }
       ]
     },

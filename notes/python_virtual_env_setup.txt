@@ -1,0 +1,46 @@
+Python Virtual Env Setup
+========================
+
+Overview
+--------
+Step-by-step guide to creating, activating, and running Python scripts inside the project's `.venv` virtual environment on Windows PowerShell.
+
+1. Open the Project Root Folder
+-------------------------------
+    cd "c:\Users\abhis\OneDrive\Desktop\mu code\RAG ENG"
+
+2. Create the Virtual Environment (First-Time Only)
+---------------------------------------------------
+    python -m venv .venv
+
+3. Activate the Virtual Environment
+-----------------------------------
+    .\.venv\Scripts\Activate.ps1
+
+- Once activated, `(.venv)` appears at the start of your PowerShell prompt.
+- If PowerShell blocks script execution, run this for the current terminal session first, then activate again:
+
+    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+4. Install Project Dependencies (First-Time / After Updates)
+------------------------------------------------------------
+    pip install -r requirements.txt
+
+5. Run a Python Script (Example: chapter_16_evaluation/retrieval_metrics.py)
+----------------------------------------------------------------------------
+With `.venv` activated:
+
+    python chapter_16_evaluation/retrieval_metrics.py
+
+Shortcut (run directly with `.venv` without activating it first):
+
+    .\.venv\Scripts\python.exe chapter_16_evaluation/retrieval_metrics.py
+
+Expected Output:
+    Precision: 0.6666666666666666
+    Recall: 0.6666666666666666
+    MRR: 1.0
+
+6. Deactivate When Done
+-----------------------
+    deactivate

@@ -93,7 +93,8 @@ RAG ENG/
 ├── scripts/                            # Automation utility scripts
 │   └── auto_commit_push.py             # Generates conventional commit message from git diff and pushes
 ├── notes/                              # Project study & architecture notes
-│   └── difference_between_two_main_files.txt # Short plain-text note comparing chapter_13_fastapi/main.py and chapter_15_production/app/main.py
+│   ├── difference_between_two_main_files.txt # Short plain-text note comparing chapter_13_fastapi/main.py and chapter_15_production/app/main.py
+│   └── python_virtual_env_setup.txt    # Step-by-step Windows PowerShell .venv setup and script execution guide
 └── strutural flow info/                # Repository structure & flow documentation
     ├── RAG_ENG_Project_Structure_and_Code.pdf  # Offline PDF with full project structure, diagram, and source code
     ├── structural_flow_diagram.html    # Interactive HTML/SVG structural tree diagram & node inspector
@@ -260,6 +261,7 @@ flowchart LR
 | File | Purpose | Key Details |
 | --- | --- | --- |
 | `notes/difference_between_two_main_files.txt` | FastAPI comparison note | Concise plain-text note comparing `chapter_13_fastapi/main.py` (connecting RAG with FastAPI) and `chapter_15_production/app/main.py` (modular production-style backend structure). |
+| `notes/python_virtual_env_setup.txt` | Virtual environment guide | Step-by-step PowerShell instructions for creating, activating, installing dependencies in, and running scripts with `.venv`. |
 
 ### `scripts/` — Automation Utilities
 | File | Purpose | Key Details |
