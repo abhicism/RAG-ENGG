@@ -89,7 +89,9 @@ RAG ENG/
 │           ├── retrieval_service.py    # Embeds query and retrieves top-k chunks via retrieve_documents(question)
 │           └── generation_service.py   # Builds grounded prompt and calls Ollama chat API
 ├── chapter_16_evaluation/              # Retrieval quality evaluation metrics
-│   └── retrieval_metrics.py            # Computes Hit Rate@K, Precision@K, Recall@K, and MRR against ChromaDB
+│   ├── retrieval_metrics.py            # Reports retrieval metrics at K=3 and K=5; optionally displays faithfulness reviews
+│   ├── performance_test.py             # Measures retrieval latency through the production retrieval service
+│   └── test_questions.json             # JSON dataset file for evaluation questions
 ├── scripts/                            # Automation utility scripts
 │   └── auto_commit_push.py             # Generates conventional commit message from git diff and pushes
 ├── notes/                              # Project study & architecture notes
@@ -120,7 +122,7 @@ flowchart LR
     H --> I["9. FastAPI RAG Service<br/>chapter_13_fastapi/main.py<br/>(FastAPI POST /ask -> ChromaDB + Ollama)"]
     I --> J["10. Frontend UI<br/>chapter_14_frontend/src/App.tsx<br/>(React 19 + TypeScript + Vite 8)"]
     I --> K["11. Production FastAPI Architecture<br/>chapter_15_production/app/main.py<br/>(Modular Config, Schemas, DB, Services & Routes)"]
-    G --> L["12. Retrieval Evaluation<br/>chapter_16_evaluation/retrieval_metrics.py<br/>(Hit Rate@K, Precision@K, Recall@K, MRR)"]
+    G --> L["12. Retrieval Evaluation<br/>chapter_16_evaluation/retrieval_metrics.py + test_questions.json<br/>(K=3 and K=5 metrics; optional faithfulness review)"]
 ```
 
 ---
@@ -245,7 +247,9 @@ flowchart LR
 ### `chapter_16_evaluation/` — Retrieval Quality Evaluation
 | File | Purpose | Key Details |
 | --- | --- | --- |
-| `chapter_16_evaluation/retrieval_metrics.py` | Retrieval evaluation script | Connects to `chapter_10_ingestion/vector_store` (`"rag_documents"`), encodes benchmark queries with `all-MiniLM-L6-v2` (`normalize_embeddings=True`), queries top `TOP_K` (`3`) chunk IDs, and prints per-query and aggregate `Hit@K`, `Precision@K`, `Recall@K`, and `MRR`. |
+| `chapter_16_evaluation/retrieval_metrics.py` | Retrieval evaluator | Queries ChromaDB for each dataset question, compares retrieved IDs with labeled relevant IDs, reports Hit Rate, Precision@K, Recall@K, and MRR for K=3 and K=5, and optionally generates answers for human faithfulness review with `--review-faithfulness`. |
+| `chapter_16_evaluation/performance_test.py` | Retrieval latency measurement | Calls the Chapter 15 `retrieve_documents` service for a FastAPI dependency injection question and prints the result count and elapsed retrieval time. |
+| `chapter_16_evaluation/test_questions.json` | Evaluation question dataset | Contains five FastAPI questions, each labeled with relevant chunk IDs from the ingested tutorial. |
 
 ### `.agents/` — Antigravity Lifecycle Hooks
 | File | Purpose | Key Details |

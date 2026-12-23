@@ -1,0 +1,22 @@
+[
+  {
+    "question": "What is FastAPI and what features does it provide?",
+    "relevant_chunk_ids": ["fastapi_tutorial-page-1-chunk-0"]
+  },
+  {
+    "question": "When should I use async def versus regular def in FastAPI?",
+    "relevant_chunk_ids": ["fastapi_tutorial-page-1-chunk-1"]
+  },
+  {
+    "question": "How does FastAPI validate request data, and what happens when validation fails?",
+    "relevant_chunk_ids": ["fastapi_tutorial-page-2-chunk-0"]
+  },
+  {
+    "question": "How does dependency injection work in FastAPI, and what is Depends used for?",
+    "relevant_chunk_ids": ["fastapi_tutorial-page-3-chunk-0"]
+  },
+  {
+    "question": "How does this RAG app retrieve context and generate an answer?",
+    "relevant_chunk_ids": ["fastapi_tutorial-page-4-chunk-1"]
+  }
+]

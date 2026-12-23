@@ -1385,7 +1385,25 @@
               category: "chapters",
               badge: "Python Script",
               tech: "chromadb, SentenceTransformer",
-              desc: "Queries rag_documents with an evaluation dataset and reports per-query and aggregate Hit@K, Precision@K, Recall@K, and Mean Reciprocal Rank (MRR)."
+              desc: "Queries ChromaDB for each labeled question and reports average Hit Rate, Precision@K, Recall@K, and MRR for K=3 and K=5; can generate answers for human faithfulness review."
+            },
+            {
+              id: "ch16-performance-test",
+              name: "performance_test.py",
+              path: "chapter_16_evaluation/performance_test.py",
+              category: "chapters",
+              badge: "Python Script",
+              tech: "time.perf_counter, Chapter 15 retrieval service",
+              desc: "Measures retrieval duration for a sample FastAPI question and prints the number of retrieved chunks."
+            },
+            {
+              id: "ch16-test-questions",
+              name: "test_questions.json",
+              path: "chapter_16_evaluation/test_questions.json",
+              category: "chapters",
+              badge: "JSON Dataset",
+              tech: "JSON",
+              desc: "Contains five FastAPI evaluation questions labeled with relevant chunk IDs from the ingested tutorial."
             }
           ]
         },

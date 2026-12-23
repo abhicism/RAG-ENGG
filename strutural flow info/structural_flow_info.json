@@ -111,7 +111,7 @@
       "folder": "chapter_16_evaluation",
       "entry_point": "chapter_16_evaluation/retrieval_metrics.py",
       "libraries": ["chromadb", "sentence-transformers"],
-      "description": "Evaluates semantic retrieval quality over benchmark queries using Hit Rate@K, Precision@K, Recall@K, and Mean Reciprocal Rank (MRR)."
+      "description": "Evaluates five labeled questions at K=3 and K=5 using Hit Rate, Precision@K, Recall@K, and MRR; can optionally generate answers for human faithfulness review."
     }
   ],
   "folders": [
@@ -495,7 +495,17 @@
         {
           "path": "chapter_16_evaluation/retrieval_metrics.py",
           "type": "python_script",
-          "functionality": "Queries chapter_10_ingestion/vector_store ('rag_documents') with all-MiniLM-L6-v2 embeddings over a ground-truth evaluation dataset and reports Hit@K, Precision@K, Recall@K, and MRR."
+          "functionality": "Queries ChromaDB for each dataset question, reports average Hit Rate, Precision@K, Recall@K, and MRR at K=3 and K=5, and optionally generates answers with retrieved context for human faithfulness review using --review-faithfulness."
+        },
+        {
+          "path": "chapter_16_evaluation/performance_test.py",
+          "type": "python_script",
+          "functionality": "Calls the Chapter 15 retrieve_documents service for a FastAPI dependency injection question and prints retrieved chunk count and elapsed retrieval time."
+        },
+        {
+          "path": "chapter_16_evaluation/test_questions.json",
+          "type": "evaluation_dataset",
+          "functionality": "Contains five FastAPI evaluation questions, each labeled with relevant chunk IDs from the ingested tutorial."
         }
       ]
     },
